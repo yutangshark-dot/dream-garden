@@ -107,7 +107,7 @@ openIndex=function(){
  document.title='Dream dictionary · Dream Traces'
  main.innerHTML=`<div class="atlasG">
  <div class="quizShelfG"><div class="quizCaptionG"><strong>Dream tests</strong><div><button type="button" aria-label="Previous tests" aria-controls="quizRowG" disabled>←</button><button type="button" aria-label="More tests" aria-controls="quizRowG">→</button></div></div>
- <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small></span></a>`).join('')}</div></div>
+ <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
  <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
  <h1>Dream dictionary</h1>
  <p>Choose from 48 symbols to explore what you saw in your dream.</p>

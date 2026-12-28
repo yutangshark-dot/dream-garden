@@ -14,7 +14,7 @@ main>section:not(.wrap),.panel{margin:42px 0}.tiles{display:grid;grid-template-c
 @media(max-width:950px){main>.grid{grid-template-columns:repeat(4,1fr)}.tiles:not(.notes,.moods){grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.tiles{gap:10px}.tiles a{padding:16px}.tiles h3{font-size:20px}.notes,.moods{grid-template-columns:1fr}.panel{padding:21px 16px}.choices a{width:100%}main>section:not(.wrap),.panel{margin:29px 0}.card{font-size:16px}main>.grid{gap:14px 8px}.tiles p{font-size:13px}header{gap:6px;flex-wrap:wrap}nav{order:3;width:100%;margin-top:6px}}
 @media(max-width:365px){header b{font-size:19px;gap:4px}header .cta{padding:9px;font-size:12px}.card{font-size:14px}.tiles a{padding:12px}}
-</style><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="garden.css?v=rail4">
+</style><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="garden.css?v=rail5">
 <header class="mast"><a href="#"><b><svg width="32" height="32" viewBox="0 0 32 32" fill="#386b56"><path d="M17 2A14 14 0 1 0 30 19 12 12 0 0 1 17 2"/><path d="M24 1Q24 9 31 9Q24 10 24 17Q23 10 16 9Q23 9 24 1" fill="#dd944c"/></svg>Dream Traces</b></a>
 <button id="menuToggle" aria-expanded="false" aria-controls="primary">Menu <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h17M2 10h17M2 15h17"/></svg></button>
 <nav id="primary" aria-label="Main"><a href="#dictionary">Dream dictionary</a>
@@ -71,4 +71,4 @@ else home()
 if(h==='tests'||h==='quiz') $('tests').scrollIntoView()
 else scrollTo(0,h==='dictionary'?restoreY:0)
 if(h!=='dictionary'&&!/^d[0-9]/.test(h)){restoreY=0;page=shelf=0}}
-</script><script src="garden.js?v=rail4"></script><script>setupMenus();onhashchange=route;route()</script></html>
+</script><script src="garden.js?v=rail5"></script><script>setupMenus();onhashchange=route;route()</script></html>
