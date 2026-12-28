@@ -103,22 +103,20 @@ const directoryGroups=[
  ['Experiences','Experiences & feelings','Think about what you were doing or what felt urgent in the dream.',[1,3,4,36,37,38,39,40,41]],
  ['Places','Places, travel & objects','Find the setting, the way you traveled or an object you carried.',[5,7,10,11,42,43,44,45,46,47]]
 ]
-function jumpShelf(id){
- const target=document.getElementById(id)
- target.focus({preventScroll:true})
- target.scrollIntoView({block:'start'})
-}
 openIndex=function(){
  document.title='Dream dictionary · Dream Traces'
  main.innerHTML=`<div class="atlasG">
  <div class="quizBarG" role="group" aria-label="Dream tests">${directoryTests.map(([name,d],i)=>`<a href="#test${i}" aria-label="${tests[i]}"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}</a>`).join('')}</div>
  <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
  <h1>Dream dictionary</h1>
- <p>Explore 48 dream symbols. Choose a topic to jump to it, or browse the full collection below.</p>
- <div id="topicsG" tabindex="-1" role="group" aria-label="Jump to a topic">${directoryGroups.map(([label],i)=>`<button onclick="jumpShelf('groupG${i}')">${label}</button>`).join('')}</div>
- <div id="allG">${directoryGroups.map(([,name,desc,ids],n)=>`<section tabindex="-1" id="groupG${n}"><div class="sectionHeadG"><h2>${name} <small>${ids.length}</small></h2><button onclick="jumpShelf('topicsG')" aria-label="Back to topics">↑</button></div>
+ <p>Choose from 48 symbols to explore what you saw in your dream.</p>
+ <div id="allG">${directoryGroups.map(([,name,desc,ids])=>`<section><h2>${name}</h2>
  <p>${desc}</p><div class="groupGridG size${ids.length}">${[...ids].sort((a,b)=>titleFor(a).localeCompare(titleFor(b))).map(i=>`<a href="#d${i}">${painting(i)}<span>${titleFor(i)}</span></a>`).join('')}</div></section>`).join('')}</div>
- <div class="memoryG"><h2>Only remember a feeling?</h2><p>Try a dream test to connect a feeling with a scene you remember.</p><a href="#test0">Decode my dream →</a></div>
- <h2>Dream guides</h2><div class="photoGrid">${[0,1,2].map(guideLink).join('')}</div><a class="browseG" href="#guides">All dream guides →</a></div>`
+ <div class="aboutIndexG">
+ <h2>How to use this dream dictionary</h2>
+ <p>Start with the detail you can still picture. The 48 symbols here are grouped by theme, with names in alphabetical order within each group. Open one to read about different ways it can appear in a dream.</p>
+ <p>Suppose you dreamed of a dog outside your childhood home. Was it waiting for you, or blocking the door? Start with <a href="#d12">Dogs</a> if you remember its behavior most clearly. If the surprise was finding yourself back home, try <a href="#d5">Houses</a> first.</p>
+ <p>Your own memories matter. If two images seem equally important, <a href="#test0">Decode my dream</a> lets you explore them together with the feeling you woke up with.</p>
+ </div></div>`
  $('allG').addEventListener('click',e=>{if(e.target.closest('a'))restoreY=window.scrollY})
 }
