@@ -1,0 +1,48 @@
+body{background:#fffefa;color:#244a3c}body .mast,body .atlasEnd{color:#234b3c}body .mast b,body .atlasEnd b{color:#254d3b}body .mast .cta,body .cta{background:#24573f;color:white}body .mast{padding-block:16px}body main:has(.garden){width:100%;max-width:none;margin:0}
+.garden{color:#214735;text-align:center;font:16px/1.5 system-ui}
+.garden button{color:inherit;background:none;border:0;padding:0;font:inherit}
+.garden p{color:#51695e;margin:9px auto 24px}
+.garden .paint{display:block;aspect-ratio:1;background:white url(symbols.webp) 0 0/400% 400%;mix-blend-mode:multiply}
+.railG,.railG>div,.railG a{display:flex;align-items:center;white-space:nowrap}
+.railG{width:min(1140px,92%);margin:auto;gap:20px;padding:7px 0;border-top:1px solid #dfe6db}
+.railG strong,.overG{font:650 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#48715d}
+.railG>div{gap:23px;overflow:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,black 96%,transparent)}
+.railG a{gap:5px;font:17px Georgia;min-height:48px}
+.railG .paint{width:39px}
+.railG button{font:30px Georgia;min-width:34px}
+.pond{background:radial-gradient(ellipse at 50% 41%,#fffef3f5 0%,#fffef2c7 31%,transparent 64%),url(pond.webp) center 57%/cover;padding:44px 12px 36px;isolation:isolate}
+.garden h1,.garden h2,.garden h3{font:normal 60px/1.08 Georgia,serif;letter-spacing:-.04em;color:#193f31;text-wrap:balance;margin:12px auto 0}
+.garden h1 em{color:#476f54}
+.seeds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:auto;width:min(530px,100%)}
+.garden .seed{position:relative;border:1px solid #ced9c7;background:#fffef9ef;padding:4px 0 9px;border-radius:16px;font:18px/1.2 Georgia;box-shadow:0 2px 6px #364d3010}
+.seed .paint{width:72px;margin:auto}
+.garden .seed:hover,.garden .seed[aria-pressed=true]{border-color:#326745;background:#edf5e7}
+.seed[aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:4px;background:#28563f;color:white;font:13px/20px system-ui;width:20px;border-radius:50%}
+.seed:disabled{cursor:default;opacity:.8}
+.garden #grow,.testG b{display:flex;justify-content:center;align-items:center;gap:8px;background:#24553f;color:white;border-radius:40px;font:600 16px system-ui;min-height:52px;width:min(320px,94%);margin:22px auto 0;box-shadow:0 4px 10px #14342220}
+.garden #grow:hover,.testG a:hover b{background:#143e2a}
+.browseG{display:inline-block;padding:12px 16px;font:600 14px system-ui;color:#173d2c;text-shadow:0 0 8px white,0 0 5px white}
+.garden a:hover{text-decoration:underline}
+.blockG{width:min(1090px,92%);margin:54px auto 70px}
+.garden h2{font-size:44px}
+.garden h3{font-size:26px;letter-spacing:-.02em}
+.testG,.guidesG,#listG{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:25px auto}
+.testG a{display:flex;flex-direction:column;border:1px solid #dfe5d9;border-radius:16px;overflow:hidden;padding-bottom:16px}
+.testG a>div{background:url(covers.webp) 0 0/200% 300%;aspect-ratio:1.52;text-align:left;padding:12px}
+.testG span{background:#fffdf2;color:#294d38;font:600 12px system-ui;padding:5px 10px;border-radius:18px}
+.testG h3{flex:1;padding:4px 10px}.testG b{min-height:44px;font-size:14px;width:85%;margin-top:16px}
+.tabsG{display:flex;overflow:auto;justify-content:safe center;gap:8px;margin-top:20px;scrollbar-width:none}
+.tabsG button{padding:10px 15px;border-radius:25px;font-size:14px}
+.tabsG [aria-pressed=true]{background:#ddeada}
+#listG{grid-template-columns:repeat(6,1fr);font:20px Georgia}
+#listG i,#listG .art{width:100%;aspect-ratio:1;margin:0 auto 8px}
+.guidesG img{width:100%;height:auto;aspect-ratio:1.72;object-fit:cover;border-radius:12px}
+.lastG{max-width:650px}.lastG i{width:80px;margin:auto}
+@media(max-width:740px){
+body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.railG>div{gap:15px}.railG strong,.railG button{display:none}.railG a{font-size:15px}.railG .paint{width:33px}
+.pond{padding:24px 14px 18px;background-image:linear-gradient(#fffef2ac,#fffef25c),url(pond.webp)}
+.overG{font-size:10px}.garden h1{font-size:clamp(31px,9vw,40px);margin:9px auto;width:95%}
+.garden p{font-size:14px;margin:8px auto 16px}
+.seeds{gap:6px}.garden .seed{font-size:15px;border-radius:12px;padding-bottom:7px}.seed .paint{width:min(15vw,68px)}
+.garden #grow{margin-top:16px;min-height:48px}.blockG{margin:32px auto 44px}.garden h2{font-size:32px}.testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.testG a>div{padding:6px}.testG span{font-size:10px;padding:4px 7px}.testG a{padding-bottom:10px}.garden h3{font-size:19px;margin-top:8px}.testG b{font-size:13px;margin-top:10px}.guidesG{grid-template-columns:1fr}#listG{grid-template-columns:repeat(4,minmax(0,1fr));font-size:16px;gap:16px 8px}
+}
