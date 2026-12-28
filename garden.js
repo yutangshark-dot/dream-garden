@@ -106,7 +106,8 @@ const directoryGroups=[
 openIndex=function(){
  document.title='Dream dictionary · Dream Traces'
  main.innerHTML=`<div class="atlasG">
- <div class="quizBarG" role="group" aria-label="Dream tests">${directoryTests.map(([name,d],i)=>`<a href="#test${i}" aria-label="${tests[i]}"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}</a>`).join('')}</div>
+ <div class="quizShelfG"><div class="quizCaptionG"><strong>Dream tests</strong><div><button type="button" aria-label="Previous tests" aria-controls="quizRowG" disabled>←</button><button type="button" aria-label="More tests" aria-controls="quizRowG">→</button></div></div>
+ <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small></span></a>`).join('')}</div></div>
  <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
  <h1>Dream dictionary</h1>
  <p>Choose from 48 symbols to explore what you saw in your dream.</p>
@@ -118,5 +119,13 @@ openIndex=function(){
  <p>Suppose you dreamed of a dog outside your childhood home. Was it waiting for you, or blocking the door? Start with <a href="#d12">Dogs</a> if you remember its behavior most clearly. If the surprise was finding yourself back home, try <a href="#d5">Houses</a> first.</p>
  <p>Your own memories matter. If two images seem equally important, <a href="#test0">Decode my dream</a> lets you explore them together with the feeling you woke up with.</p>
  </div></div>`
+ const row=$('quizRowG'),[prev,next]=row.parentElement.querySelectorAll('button')
+ const sync=()=>{prev.disabled=row.scrollLeft<2;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2}
+ const slide=dir=>row.scrollBy({left:dir*(row.children[1].offsetLeft-row.children[0].offsetLeft)*Math.max(1,Math.floor(row.clientWidth/(row.children[0].offsetWidth+10))),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ prev.onclick=()=>slide(-1)
+ next.onclick=()=>slide(1)
+ row.onscroll=sync
+ new ResizeObserver(sync).observe(row)
+ sync()
  $('allG').addEventListener('click',e=>{if(e.target.closest('a'))restoreY=window.scrollY})
 }
