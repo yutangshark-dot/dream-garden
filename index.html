@@ -60,7 +60,7 @@ let extra=feel>2?['What made this moment worth sharing? Who would have enjoyed i
 document.querySelector('#reading').innerHTML='<small>'+d[3][scene]+' · '+mood[feel]+'</small><p>'+d[4][scene]+'</p>'+extra}
 function route(){let h=location.hash.slice(1),d;document.title='Dream Traces · Explore your dreams'
 if(Object.hasOwn(siteNotes,h))infoPage(h)
-else if(/^test[0-5]$/.test(h)||h==='explore'){test=+h[4]||0;answers=[];picked=[];main.innerHTML=testLinks(test);if(test)answer(-1);else {decode();if(carry?.length){picked=carry;drawDream(1)}carry=null}}
+else if(/^test[0-5]$/.test(h)||h==='explore'){test=+h[4]||0;answers=[];picked=[];main.innerHTML=testLinks(test);if(test)answer(-1);else decode()}
 else if(h==='dictionary')openIndex()
 else if(h==='guides')guideIndex()
 else if(/^guides-[0-4]-[12]$/.test(h))guideIndex(+h[7],+h[9])

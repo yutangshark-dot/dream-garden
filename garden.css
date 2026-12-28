@@ -10,15 +10,13 @@ body{background:#fffefa;color:#244a3c}body .mast,body .atlasEnd{color:#234b3c}bo
 .railG a{gap:5px;font:17px Georgia;min-height:48px}
 .railG .paint{width:39px}
 .railG button{font:30px Georgia;min-width:34px}
-.pond{background:radial-gradient(ellipse at 50% 41%,#fffef3f5 0%,#fffef2c7 31%,transparent 64%),url(pond.webp) center 57%/cover;padding:44px 12px 36px;isolation:isolate}
+.pond{background:#edf3ec;padding:44px 12px 36px;isolation:isolate}
 .garden h1,.garden h2,.garden h3{font:normal 60px/1.08 Georgia,serif;letter-spacing:-.04em;color:#193f31;text-wrap:balance;margin:12px auto 0}
 .garden h1 em{color:#476f54}
 .seeds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:auto;width:min(530px,100%)}
 .garden .seed{position:relative;border:1px solid #ced9c7;background:#fffef9ef;padding:4px 0 9px;border-radius:16px;font:18px/1.2 Georgia;box-shadow:0 2px 6px #364d3010}
 .seed .paint{width:72px;margin:auto}
-.garden .seed:hover,.garden .seed[aria-pressed=true]{border-color:#326745;background:#edf5e7}
-.seed[aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:4px;background:#28563f;color:white;font:13px/20px system-ui;width:20px;border-radius:50%}
-.seed:disabled{cursor:default;opacity:.8}
+.garden .seed:hover,.garden .seed:focus-visible{border-color:#326745;background:#edf5e7}
 .garden #grow,.testG b{display:flex;justify-content:center;align-items:center;gap:8px;background:#24553f;color:white;border-radius:40px;font:600 16px system-ui;min-height:52px;width:min(320px,94%);margin:22px auto 0;box-shadow:0 4px 10px #14342220}
 .garden #grow:hover,.testG a:hover b{background:#143e2a}
 .browseG{display:inline-block;padding:12px 16px;font:600 14px system-ui;color:#173d2c;text-shadow:0 0 8px white,0 0 5px white}
@@ -40,9 +38,24 @@ body{background:#fffefa;color:#244a3c}body .mast,body .atlasEnd{color:#234b3c}bo
 .lastG{max-width:650px}.lastG i{width:80px;margin:auto}
 @media(max-width:740px){
 body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.railG>div{gap:15px}.railG strong,.railG button{display:none}.railG a{font-size:15px}.railG .paint{width:33px}
-.pond{padding:24px 14px 18px;background-image:linear-gradient(#fffef2ac,#fffef25c),url(pond.webp)}
+.pond{padding:24px 14px 18px}
 .overG{font-size:10px}.garden h1{font-size:clamp(31px,9vw,40px);margin:9px auto;width:95%}
 .garden p{font-size:14px;margin:8px auto 16px}
 .seeds{gap:6px}.garden .seed{font-size:15px;border-radius:12px;padding-bottom:7px}.seed .paint{width:min(15vw,68px)}
 .garden #grow{margin-top:16px;min-height:48px}.blockG{margin:32px auto 44px}.garden h2{font-size:32px}.testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.testG a>div{padding:6px}.testG span{font-size:10px;padding:4px 7px}.testG a{padding-bottom:10px}.garden h3{font-size:19px;margin-top:8px}.testG b{font-size:13px;margin-top:10px}.guidesG{grid-template-columns:1fr}#listG{grid-template-columns:repeat(4,minmax(0,1fr));font-size:16px;gap:16px 8px}
 }
+
+.garden .seed{display:block;color:#204936}
+.contrastG{border-block:1px solid #d4e0d4;padding:36px 0 24px}
+.contrastG .tabsG button{min-height:44px;border:1px solid #cadbce;padding-inline:20px}
+.contrastG .tabsG button[aria-pressed=true]{background:#24553f;color:white}
+#scenesG{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:930px;margin:26px auto 6px;text-align:left}
+#scenesG h3{margin:0;line-height:1.2;text-wrap:pretty}
+.guidesG a{display:flex;flex-direction:column;text-align:left}
+.guidesG h3{margin:16px 0 0;line-height:1.2;text-wrap:pretty}
+.guidesG strong{margin-top:auto;font-size:14px}
+.garden :is(#scenesG,.guidesG,.lastG) p{font:16px/1.68 system-ui;color:#405b50;text-align:left;margin:10px 0 16px}
+.garden .guidesG a:hover{text-decoration:none}
+.guidesG a:hover strong{text-decoration:underline}
+.lastG h2{margin-bottom:22px}
+@media(max-width:740px){#scenesG{grid-template-columns:1fr;gap:8px}.contrastG{padding:26px 0 12px}.contrastG .tabsG button{padding-inline:14px}.garden :is(#scenesG,.guidesG) h3{font-size:22px}.guidesG{gap:30px}}
