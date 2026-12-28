@@ -286,47 +286,45 @@ function snakeJump(id){const el=$(id);el.scrollIntoView({block:'start'});el.focu
 function jumpLink(id,label){return `<button type="button" onclick="snakeJump('${id}')">${label}</button>`}
 function shade(i){$('shadeText').textContent=snakeColors[i][1];document.querySelectorAll('#shades button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 function snakePage(h){
-const [,emotion,chosen]=h.split('-')
-idx=0;scene=Number(chosen??0);feel=emotion===undefined||emotion==='s'?-1:Number(emotion)
-document.title='What Does It Mean to Dream About Snakes? · Dream Traces'
-main.innerHTML=`<article class="snake detailG">
-${symbolHeadG(0)}${scenePanelG(data[0])}
-<div class="jump">${[['meaning','Meaning'],['stories','8 scenes'],['colors','Color'],['perspective','Symbolism'],['questions','FAQ']].map(x=>jumpLink(...x)).join('')}</div>
-<div class="prose">
-<h2 id="meaning" tabindex="-1">What can a snake symbolize?</h2>
-<p>Try the reading that comes closest to the feeling you woke up with. You can set the others aside.</p>
-<ul><li><b>Fear.</b> If you spent the dream watching for movement, the waiting itself may be what felt familiar.</li>
-<li><b>Change.</b> A shed skin can call to mind a role you have outgrown, even one you once enjoyed.</li>
-<li><b>Boundaries.</b> A snake crossing a threshold can draw attention to who gets to enter a space you consider yours.</li>
-<li><b>Care.</b> If you lifted the snake off a busy road, the strongest image might be an animal that needed help.</li></ul>
-<h2 id="stories" tabindex="-1">Eight common snake dreams</h2>
-<div class="sceneList">${snakeStories.map((x,i)=>jumpLink('story'+i,x[0])).join('')}</div>
-${snakeStories.map(([title,,a,b],i)=>`<section class="story" tabindex="-1" id="story${i}"><h3>${i+1}. ${title}</h3><p>${a}</p><p>${b}</p>${jumpLink('stories','All scenes ↑')}</section>`).join('')}
-<h2 id="colors" tabindex="-1">What color was the snake?</h2>
-<p>Did the snake blend into its surroundings or catch your eye immediately? Try the color you remember.</p>
-<div id="shades">${options(snakeColors.map(x=>x[0]),0,'shade')}</div><p id="shadeText" aria-live="polite">${snakeColors[0][1]}</p>
-<h2 id="perspective" tabindex="-1">Why the same snake can mean different things</h2>
-<h3>A personal association</h3>
-<p>Someone who grew up feeding a pet snake might recognize the soft rustle of bedding in a tank. A hiker who once stepped close to a rattlesnake might hear a very different sound. Both could describe their dream as “a snake beside my bed.” Ask for the first sound each remembers and the stories begin to separate.</p>
-<h3>A cultural association</h3>
-<p>A Roman marble pillar at The Metropolitan Museum of Art bears a snake and a wreath. The museum describes two possible connections for the snake. It was associated with Asklepios, the god of healing, and also with the underworld. Even with a carved object in front of us, the surrounding context matters.</p>
-<p>If you recognized a religious image or a story from your family, recall how that story was told. Was the snake a guardian, a danger or a guide? It is fine if none of those traditions feels relevant to you.</p>
-<h2>Why do I keep dreaming about snakes?</h2>
-<p>Start with the ordinary possibilities. Did you see an animal video, hear a story about a garden or return to a place where you once saw a snake? In a sleep study, researchers woke participants at different points in the night and asked them to connect dream reports with memories. People could identify both recent and older experiences in their dreams. The study did not assign a fixed meaning to snakes.</p>
-<p>For a recurring dream, keep two short notes side by side. Write what stayed the same on the first line and what changed on the second.</p>
-<blockquote>Monday I shut the door and waited for the scratching to stop. On Thursday I opened the door to see where the snake went.</blockquote>
-<p>The door and the snake stayed the same. What changed was the choice to open the door.</p>
-<a href="#guide2">How to compare recurring dreams →</a>
-</div>
-<a class="more" href="#dictionary">Browse all 48 symbols →</a>
-<h2>Try a dream test</h2><div class="pair">${[0,2].map(i=>`<a href="#test${i}">${tests[i]} <span>${playIcon} Start test</span></a>`).join('')}</div>
-<div class="prose"><h2 id="questions" tabindex="-1">Questions about snake dreams</h2>${snakeFAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
-<h2>Sources &amp; further reading</h2><p>The scene readings above are prompts for personal reflection. These sources provide background on memory and cultural imagery.</p>
-<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10091095/">Picard-Deland et al. · The memory sources of dreams</a> — Sleep, 2023.</li><li><a href="https://www.metmuseum.org/art/collection/search/248671">The Metropolitan Museum of Art · Marble pillar with snake and wreath</a></li></ul></div></article>`
-read()
-if(chosen!==undefined)snakeJump('story'+chosen)
-
-else scrollTo(0,0)
+ idx=0
+ document.title='What does it mean to dream about snakes? · Dream Traces'
+ main.innerHTML=`<article class="detailG essayG">
+ ${symbolHeadG(0)}
+ <div class="essayBodyG">
+ <h2>What held your attention?</h2>
+ <p>Imagine a snake lying perfectly still on a warm stone. One person watches the light move across its scales. Another keeps an eye on the narrow strip of path between the stone and the fence. Both might wake up and say, “I dreamed about a snake.” Only one of them spent the dream looking for a way past.</p>
+ <p>That difference is a good place to begin. A snake can bring caution, curiosity or a sense of change into a dream. What gives the image its particular meaning is often the part of the dream you kept coming back to, even when nothing much happened.</p>
+ <blockquote>Try finishing the sentence “I kept noticing…” with the first detail that comes to mind. A sound, a color or the absence of movement is enough.</blockquote>
+ <h2>The space between you and the snake</h2>
+ <p>Distance can tell you something about how much choice you felt you had. You might have been inches away from the snake and perfectly comfortable because you could step back whenever you wanted. From across a room, the same animal might have felt much too close if it lay between you and the only exit.</p>
+ <p>Think about who decided how close you got. If someone else insisted that the snake was harmless, you might remember their voice more clearly than the animal. Perhaps the uncomfortable part was having to defend your own sense of what felt safe.</p>
+ <p>That feeling can be familiar in ordinary life. You may like someone very much and still want a little more time before answering a personal question. If that comparison fits, the useful part of the dream may be the pause you wanted to take.</p>
+ <h2>When the feeling changes halfway through</h2>
+ <p>It can be hard to name a single emotion for an entire dream. A flash of fear might have given way to tenderness when you saw how small the snake was. Or you might have felt quietly fascinated right up to the moment you realized you had lost sight of it.</p>
+ <p>In that second version, the snake was easier to live with while you could see it. The uncertainty that followed might remind you of waiting for an answer at work, or of a conversation that ended before you knew where you stood. The connection is worth considering only if you recognize the feeling.</p>
+ <h2>Why snakes can bring change to mind</h2>
+ <p>A discarded snakeskin holds the shape of an animal that has already moved on. That makes it an evocative image for the quieter part of a transition, when something has ended but its outline is still easy to see.</p>
+ <p>Think of reaching for a key to a home you no longer live in, or starting to write a message to someone you used to speak to every day. A familiar habit can linger after your circumstances change. If the dream felt wistful, that small gap between habit and reality may say more to you than the promise of a fresh start.</p>
+ <p>Of course, a snake can appear without any sense of transformation at all. If the strongest part of your memory is the pleasure of watching it move, there’s no need to go hunting for an ending in your life.</p>
+ <h2>What the image means to you</h2>
+ <h3>A memory can change the whole reading</h3>
+ <p>Someone who grew up caring for a pet snake might remember the sound of its bedding or the weight of its body resting on a wrist. Someone else may hear a relative’s warning about walking through long grass. For each person, the word “snake” opens a different story.</p>
+ <p>Even color depends on context. A dark snake on a dark floor might be difficult to follow. Against white sheets, the same snake might be the only thing you can see. Think about what the color did to the scene before giving it a meaning of its own.</p>
+ <h3>Stories you grew up with</h3>
+ <p>Family stories, religious imagery and art can all give a snake a familiar role. A useful example is a <a href="https://www.metmuseum.org/art/collection/search/248671">Roman marble pillar at The Met</a>. The museum describes possible links to both healing and the underworld. Even with the object right in front of us, its meaning depends on the surrounding story.</p>
+ <p>Was there a story you immediately thought of when you woke up? Perhaps you remember who told it to you and how you felt listening. Those associations can be more personal than anything you’ll find in a dictionary.</p>
+ <h2>If the snake keeps returning</h2>
+ <p>Write a line about each dream while it’s fresh. Keep one detail that stayed the same and one that changed. Here’s how two entries might look.</p>
+ <blockquote>Monday — I shut the door and listened for the scratching to stop.<br><br>Thursday — I opened the door to see where the snake went.</blockquote>
+ <p>The door and the snake are still there. What changed was the decision to look. You might notice a similar shift in your own notes, or discover that the dreams have very little in common beyond the animal itself.</p>
+ <h2>Questions about snake dreams</h2>
+ ${snakeFAQ.filter((_,i)=>[0,1,4,5].includes(i)).map(([q,a])=>`<h3>${q}</h3><p>${a}</p>`).join('')}
+ <div class="essayLinksG"><h2>Keep exploring</h2>
+ <a href="#guide2">Compare two recurring dreams →</a>
+ <a href="#guide1">Start a dream journal →</a>
+ <a href="#dictionary">Browse all 48 dream symbols →</a></div>
+ </div></article>`
+ scrollTo(0,0)
 }
 
 // One editorial reading for each of the three scenes in dictionary order.

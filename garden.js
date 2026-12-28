@@ -137,7 +137,7 @@ function symbolHeadG(i){
  <div class="kinG" role="navigation" aria-label="Related dream symbols">${ids.map(n=>`<a href="#d${n}">${painting(n)}${titleFor(n)}</a>`).join('')}<a href="#dictionary">All 48 →</a></div>
  <div class="crumb"><a href="#">Home</a> / <a href="#dictionary">Dream dictionary</a> / ${name}</div>
  <div class="meaningTitleG">${painting(i)}<div><small>Dream meaning</small><h1>${name} in dreams</h1></div></div>
- <p>${data[i][2]}</p></div>`
+ <p>${i===0?"A snake dream can leave you wondering whether something in your life needs attention. Start with what you remember most clearly, even if it’s just the feeling of sharing a space with something wild.":data[i][2]}</p></div>`
 }
 function scenePanelG(d){
  return `<section class="versionBox versionG"><h2>Explore your version</h2>

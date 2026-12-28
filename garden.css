@@ -201,3 +201,15 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 .detailG .versionG .choices{gap:6px}
 .detailG .versionG #sceneExplanation,.moreReadingG{font-size:17px}
 }
+
+.essayG .symbolTopG>p,.essayG .meaningTitleG,.essayBodyG{max-width:680px;margin-inline:auto}
+.essayG .meaningTitleG{margin-top:24px}
+.essayG .symbolTopG>p{color:#305444;font:21px/1.55 Georgia;padding-bottom:24px;border-bottom:1px solid #d9e4db}
+.essayBodyG{color:#304339;font:18px/1.72 Georgia;text-align:left}
+.essayBodyG h2,.essayBodyG h3{font:normal 31px/1.2 Georgia;color:#1c4434;text-align:left;letter-spacing:-.02em;margin:36px 0 14px}
+.essayBodyG h3{font:600 18px/1.4 system-ui;margin:24px 0 8px}
+.essayBodyG p{font:inherit;color:inherit;margin:0 0 16px}
+.essayBodyG blockquote{margin:22px 0;padding:16px 21px;background:#eff4ec;border-left:3px solid #73947a;font:italic 19px/1.5 Georgia}
+.essayBodyG a{color:#285b42;text-decoration:underline;text-underline-offset:4px}
+.essayLinksG a{display:block;font:550 16px/1.4 system-ui;padding:14px 0;border-top:1px solid #dae3d7;text-decoration:none}
+@media(max-width:740px){.essayG .meaningTitleG{margin-top:14px}.essayG .symbolTopG>p{font-size:18px;padding-bottom:16px}.essayBodyG{font-size:17px}.essayBodyG h2{font-size:25px;margin:26px 0 12px}.essayBodyG h3{font-size:17px}.essayBodyG blockquote{font-size:18px;padding:15px}}
