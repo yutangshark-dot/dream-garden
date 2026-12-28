@@ -50,7 +50,7 @@ const glyphsG=[
 'M2 5h20v14H2ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 12h1m12 0h1'
 ]
 const labelG=i=>i===1?'Teeth':titleFor(i)
-const painting=i=>'<svg class="lineG" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="url(#inkG)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphsG[i]+'"/></svg>'
+const painting=i=>'<svg class="lineG" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphsG[i]+'"/></svg>'
 const descriptionsG=['Explore a symbol, a scene and a feeling in three steps.','Follow six scenes to find your dream role.','Choose three clues to reveal your symbol.','Rate six details, from color to touch.','Build a dream landscape in six choices.','Track the details you recall over a week.']
 const guideIntros=[
 'Start with the action you remember best. A worked example shows how to connect a familiar image with the choice you made in the dream.',
@@ -94,4 +94,31 @@ main.innerHTML=`<div class="garden"><svg width="0" height="0" style="position:ab
 <div class="blockG lastG">${painting(18)}<h2>About Dream Traces</h2><p>Some mornings you remember an entire story. On others, all that’s left is a single image. Dream Traces gives you a way to start with either.</p><p>If you remember a detail, look it up in the dictionary and compare the scenes with your own. If the images have faded but a feeling remains, try a dream test or use a journal prompt to describe what stayed with you.</p><p>Our interpretations are starting points for reflection. Your own associations matter most. A dog you grew up with may mean something very different to you than a dog you’ve never seen before.</p><a href="#about">About Dream Traces →</a></div></div>`
 readG(0)
 exploreG('Popular')
+}
+
+const directoryGroups=[
+ ['Animals','Animals','From a familiar pet to a wild encounter, notice how close the animal came.',shelves.Animals],
+ ['Nature','Nature & the sky','Start with the landscape, the weather or the light you remember.',shelves.Nature],
+ ['People','People & life events','Look for a familiar face, a relationship or a turning point.',shelves.People],
+ ['Experiences','Experiences & feelings','Think about what you were doing or what felt urgent in the dream.',[1,3,4,36,37,38,39,40,41]],
+ ['Places','Places, travel & objects','Find the setting, the way you traveled or an object you carried.',[5,7,10,11,42,43,44,45,46,47]]
+]
+function jumpShelf(id){
+ const target=document.getElementById(id)
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start'})
+}
+openIndex=function(){
+ document.title='Dream dictionary · Dream Traces'
+ main.innerHTML=`<div class="atlasG">
+ <div class="quizBarG" role="group" aria-label="Dream tests">${directoryTests.map(([name,d],i)=>`<a href="#test${i}" aria-label="${tests[i]}"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}</a>`).join('')}</div>
+ <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
+ <h1>Dream dictionary</h1>
+ <p>Explore 48 dream symbols. Choose a topic to jump to it, or browse the full collection below.</p>
+ <div id="topicsG" tabindex="-1" role="group" aria-label="Jump to a topic">${directoryGroups.map(([label],i)=>`<button onclick="jumpShelf('groupG${i}')">${label}</button>`).join('')}</div>
+ <div id="allG">${directoryGroups.map(([,name,desc,ids],n)=>`<section tabindex="-1" id="groupG${n}"><div class="sectionHeadG"><h2>${name} <small>${ids.length}</small></h2><button onclick="jumpShelf('topicsG')" aria-label="Back to topics">↑</button></div>
+ <p>${desc}</p><div class="groupGridG size${ids.length}">${[...ids].sort((a,b)=>titleFor(a).localeCompare(titleFor(b))).map(i=>`<a href="#d${i}">${painting(i)}<span>${titleFor(i)}</span></a>`).join('')}</div></section>`).join('')}</div>
+ <div class="memoryG"><h2>Only remember a feeling?</h2><p>Try a dream test to connect a feeling with a scene you remember.</p><a href="#test0">Decode my dream →</a></div>
+ <h2>Dream guides</h2><div class="photoGrid">${[0,1,2].map(guideLink).join('')}</div><a class="browseG" href="#guides">All dream guides →</a></div>`
+ $('allG').addEventListener('click',e=>{if(e.target.closest('a'))restoreY=window.scrollY})
 }

@@ -93,3 +93,40 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 .garden #tests .copyG p{font-size:14px;line-height:1.4;margin:6px 0 11px}
 .garden #tests .copyG b{font-size:13px;min-height:38px}
 }
+.atlasG{max-width:1020px;margin:0 auto 48px;color:#204936;text-align:left}
+.quizBarG{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:8px 0 0}
+.quizBarG a{min-height:65px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#edf3ed;color:#265642;border-radius:9px;font:600 14px/1.2 system-ui;text-align:center}
+.quizBarG a:hover,#topicsG button:hover{color:white;background:#28563f}
+.atlasG .crumb{margin:18px 0 10px;font:14px system-ui}
+.atlasG h1,.atlasG h2{margin:0;text-align:left;font:normal 46px/1.1 Georgia;letter-spacing:-.03em;color:#1c4434}
+.atlasG h2{font-size:31px}
+.atlasG h2 small{font:500 14px system-ui;letter-spacing:0;color:#597566;vertical-align:middle}
+.atlasG p{font:16px/1.5 system-ui;margin:8px 0 16px;color:#52695e}
+#topicsG{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 18px;scroll-margin-top:8px}
+.atlasG button{border:1px solid #d5e2d8;border-radius:26px;min-height:44px;background:transparent;color:#28563f;padding:0 19px;font:550 14px system-ui}
+#allG section{margin:0;padding:26px 0;border-top:1px solid #dce5de;scroll-margin-top:6px}
+#allG section:focus,#topicsG:focus{outline:none}
+.sectionHeadG{display:flex;justify-content:space-between;align-items:center}
+.sectionHeadG button{border:none;padding:0;width:44px;font-size:21px}
+.sectionHeadG button:hover,.groupGridG a:hover{background:#edf4ef}
+.groupGridG{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.groupGridG a{display:flex;align-items:center;flex-direction:column;gap:10px;text-align:center;color:#265442;font:550 16px/1.25 system-ui;padding:14px 0;border-radius:12px}
+.groupGridG svg{width:54px;height:54px;color:#44685f}
+.memoryG{margin:4px 0 36px;background:#eef4ed;padding:24px;border-radius:12px}
+.memoryG a{font:600 15px system-ui}
+@media(max-width:820px){
+.quizBarG{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.quizBarG a{min-height:55px;font-size:12px;gap:4px}
+.atlasG .crumb{margin:14px 0 8px;font-size:13px}
+.atlasG h1{font-size:32px}.atlasG h2{font-size:24px}
+.atlasG p{font-size:14px;margin:4px 0 12px}
+#topicsG{gap:5px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding-bottom:12px}
+#topicsG button{font-size:13px;padding-inline:11px;flex:none}
+#allG section{padding:14px 0 18px}
+.groupGridG{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px}
+.groupGridG.size9{grid-template-columns:repeat(3,minmax(0,1fr))}
+.groupGridG.size10 a:nth-child(9){grid-column:2}
+.groupGridG a{padding:9px 0;font-size:14px;gap:7px;overflow-wrap:anywhere}
+.groupGridG svg{width:43px;height:43px}
+.memoryG{padding:18px}
+}
