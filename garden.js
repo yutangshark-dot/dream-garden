@@ -51,7 +51,7 @@ const glyphsG=[
 ]
 const labelG=i=>i===1?'Teeth':titleFor(i)
 const painting=i=>'<svg class="lineG" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="url(#inkG)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphsG[i]+'"/></svg>'
-const descriptionsG=['Connect an image, a scene and a feeling from last night.','Make six choices to find your role in a dream.','Pick three details and see which symbol ties them together.','Rate six senses, from the colors you saw to the air you felt.','Change six words to build a place of your own.','Mark what stayed with you over seven mornings.']
+const descriptionsG=['Explore a symbol, a scene and a feeling in three steps.','Follow six scenes to find your dream role.','Choose three clues to reveal your symbol.','Rate six details, from color to touch.','Build a dream landscape in six choices.','Track the details you recall over a week.']
 const guideIntros=[
 'Start with the action you remember best. A worked example shows how to connect a familiar image with the choice you made in the dream.',
 'Capture a fading dream in three short lines. A place, an action and a feeling are enough to start a journal you can return to.',
@@ -85,7 +85,7 @@ main.innerHTML=`<div class="garden"><svg width="0" height="0" style="position:ab
 <div class="seeds">${seeds.map(i=>'<a class="seed" href="#d'+i+'">'+painting(i)+labelG(i)+'</a>').join('')}</div>
 <a id="grow" href="#dictionary">Explore all 48 symbols →</a></div>
 <div class="blockG" id="tests"><h2>Dream tests</h2><p>Six ways to explore what happens when you sleep.</p>
-<div class="testG">${tests.map((x,i)=>`<a href="#test${i}"><div class="thumbG" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></div><div class="copyG"><span>${['3 steps','6 scenes','Pick 3','6 sliders','Story builder','7 days'][i]}</span><h3>${x}</h3><p>${descriptionsG[i]}</p><b>${playIcon} Start Test</b></div></a>`).join('')}</div></div>
+<div class="testG">${tests.map((x,i)=>`<a href="#test${i}"><div class="thumbG" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></div><div class="copyG"><h3>${x}</h3><p>${descriptionsG[i]}</p><b>${playIcon} Start Test</b></div></a>`).join('')}</div></div>
 <div class="blockG contrastG"><div class="overG">A closer look</div><h2>One symbol, two dreams</h2><p>What changes when you change just one detail?</p>
 <div class="tabsG" role="group" aria-label="Compare dream scenes">${readingsG.map(([name],i)=>'<button onclick="readG('+i+')">'+name+'</button>').join('')}</div>
 <div id="scenesG" aria-live="polite"></div><a class="browseG" id="meaningG"></a></div>

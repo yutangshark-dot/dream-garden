@@ -68,23 +68,28 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 .railG .lineG{width:26px;margin:0;stroke-width:1.65}
 .garden .railG a{gap:9px}
 #listG .lineG{width:54px}
-.garden .testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.testG a{display:grid;grid-template-columns:34% 1fr;gap:20px;align-items:center;text-align:left;border-top:1px solid #dce4dc;padding:22px 0}
-.garden .testG a:hover{text-decoration:none}
-.testG .thumbG{position:relative;overflow:hidden;aspect-ratio:1;border-radius:12px}
-.thumbG:before{content:"";position:absolute;inset:0 -25%;background:url(covers.webp) 0 0/200% 300%;background-position:inherit}
-.testG span{font:650 11px system-ui;text-transform:uppercase;letter-spacing:1.4px;color:#59765f}
-.testG h3{margin:4px 0 0;font-size:23px;line-height:1.14;text-wrap:pretty}
-.testG .copyG p{font:15px/1.45 system-ui;margin:7px 0 12px}
-.garden .testG b{width:fit-content;margin:0;min-height:44px;padding:0 18px;font-size:14px;box-shadow:none}
-@media(max-width:880px){.garden .testG{grid-template-columns:1fr;max-width:580px}}
+
+.garden .pond{background:#f6f8f4;border-color:#e4e9e1}
+.garden .lineG{stroke:#44685f}
+.garden .seed,#listG a{color:#264b40}
+.garden .seed:hover,#listG a:hover,.garden .seed:focus-visible{background:#e5eee7}
+.garden #tests{text-align:left}
+.garden #tests>h2,.garden #tests>p{text-align:left;margin-inline:0;padding-inline:0}
+.garden .testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:20px}
+.garden .testG a{display:grid;grid-template-columns:clamp(138px,12vw,166px) minmax(0,1fr);gap:22px;align-items:start;text-align:left;border-top:1px solid #dce4dc;padding:22px 0;text-decoration:none}
+.garden .testG .thumbG{width:100%;aspect-ratio:1;border-radius:10px;background:url(dream-prints.webp) 0 0/200% 300%}
+.garden .testG .copyG{display:flex;flex-direction:column;align-items:flex-start;text-align:left;align-self:stretch;min-width:0}
+.garden #tests .copyG h3{margin:0;padding:0;font:normal 25px/1.12 Georgia,serif;letter-spacing:-.025em;text-wrap:pretty;text-align:left}
+.garden #tests .copyG p{font:15px/1.45 system-ui;margin:8px 0 14px;padding:0;text-align:left}
+.garden #tests .copyG b{margin:auto 0 0;width:auto;min-height:40px;padding:0 17px;font:600 14px system-ui;box-shadow:none;border-radius:9px}
+@media(max-width:920px){.garden #tests{max-width:620px}.garden .testG{grid-template-columns:1fr}}
 @media(max-width:740px){
 .garden .seed,#listG a{font-size:14px;overflow-wrap:anywhere}
 .garden .seeds{gap:12px 4px}
 .garden .seed .lineG,#listG .lineG{width:min(12vw,54px);margin-bottom:8px}
-.testG a{gap:14px;padding:16px 0}
-.testG h3{font-size:20px}
-.testG .copyG p{font-size:14px;margin:6px 0 10px}
-.testG .thumbG{aspect-ratio:4/5}
-.thumbG:before{inset:0 -43.75%}
+.garden .testG{margin-top:16px}
+.garden .testG a{grid-template-columns:min(32vw,144px) minmax(0,1fr);gap:15px;padding:18px 0}
+.garden #tests .copyG h3{font-size:21px}
+.garden #tests .copyG p{font-size:14px;line-height:1.4;margin:6px 0 11px}
+.garden #tests .copyG b{font-size:13px;min-height:38px}
 }
