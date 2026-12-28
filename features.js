@@ -289,12 +289,8 @@ function snakePage(h){
 const [,emotion,chosen]=h.split('-')
 idx=0;scene=Number(chosen??0);feel=emotion===undefined||emotion==='s'?-1:Number(emotion)
 document.title='What Does It Mean to Dream About Snakes? · Dream Traces'
-main.innerHTML=`<article class="snake">
-<div class="crumb"><a href="#">Home</a> / <a href="#dictionary">Dream dictionary</a> / Snakes</div>
-<div class="snakeLead"><h1>What does it mean to dream about snakes?</h1>${art(0)}
-<p>A snake dream can bring up fear, fascination or the sense that something is changing. Start with what the snake did. Being chased down a path and watching a snake shed its skin give you very different clues.</p></div>
-${relatedSymbols([36,14,5,2,7,18])}
-${versionBox(data[0])}
+main.innerHTML=`<article class="snake detailG">
+${symbolHeadG(0)}${scenePanelG(data[0])}
 <div class="jump">${[['meaning','Meaning'],['stories','8 scenes'],['colors','Color'],['perspective','Symbolism'],['questions','FAQ']].map(x=>jumpLink(...x)).join('')}</div>
 <div class="prose">
 <h2 id="meaning" tabindex="-1">What can a snake symbolize?</h2>

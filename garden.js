@@ -129,3 +129,31 @@ openIndex=function(){
  sync()
  $('allG').addEventListener('click',e=>{if(e.target.closest('a'))restoreY=window.scrollY})
 }
+
+function symbolHeadG(i){
+ const name=titleFor(i),group=directoryGroups.find(g=>g[3].includes(i))
+ const ids=[...new Set([...(i?data[i][6]:[36,14,5,2,7,18]),...group[3]])].filter(n=>n!==i).slice(0,6)
+ return `<div class="symbolTopG">
+ <div class="kinG" role="navigation" aria-label="Related dream symbols">${ids.map(n=>`<a href="#d${n}">${painting(n)}${titleFor(n)}</a>`).join('')}<a href="#dictionary">All 48 →</a></div>
+ <div class="crumb"><a href="#">Home</a> / <a href="#dictionary">Dream dictionary</a> / ${name}</div>
+ <div class="meaningTitleG">${painting(i)}<div><small>Dream meaning</small><h1>${name} in dreams</h1></div></div>
+ <p>${data[i][2]}</p></div>`
+}
+function scenePanelG(d){
+ return `<section class="versionBox versionG"><h2>Explore your version</h2>
+ <div class="choices" role="group" aria-label="Choose a scene">${d[3].map((s,k)=>`<button aria-pressed="${scene===k}" onclick="choose(${k})">${s}</button>`).join('')}</div>
+ <p id="sceneExplanation" aria-live="polite"></p>
+ <h3>How did you feel?</h3>${options(mood,feel,'sense')}
+ <div id="reading" aria-live="polite"></div></section>`
+}
+function detailG(d){
+ main.innerHTML=`<article class="detailG">${symbolHeadG(idx)}${scenePanelG(d)}
+ <div class="moreReadingG"><h2>What else do you remember?</h2>
+ <p>Sometimes a small detail changes the whole reading. Compare the scene you chose with the other possibilities below.</p>
+ ${d[3].map((s,k)=>`<div data-other="${k}"><h3>${s}</h3><p>${sceneNotes[idx][k]}</p><blockquote>${d[4][k]}</blockquote></div>`).join('')}
+ <h2>Was there another symbol?</h2><p>Pair ${titleFor(idx).toLowerCase()} with another image from your dream. Follow the scene they shared and see how your feelings connect them.</p>
+ <a class="pairLinkG" href="#test0" onclick="carrySymbolG=idx">Decode my dream →</a>
+ <a class="returnG" href="#dictionary">Browse all 48 symbols →</a></div></article>`
+ read()
+}
+let carrySymbolG=null
