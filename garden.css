@@ -25,10 +25,10 @@ body{background:#fffefa;color:#244a3c}body .mast,body .atlasEnd{color:#234b3c}bo
 .garden h2{font-size:44px}
 .garden h3{font-size:26px;letter-spacing:-.02em}
 .testG,.guidesG,#listG{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:25px auto}
-.testG a{display:flex;flex-direction:column;border:1px solid #dfe5d9;border-radius:16px;overflow:hidden;padding-bottom:16px}
-.testG a>div{background:url(covers.webp) 0 0/200% 300%;aspect-ratio:1.52;text-align:left;padding:12px}
-.testG span{background:#fffdf2;color:#294d38;font:600 12px system-ui;padding:5px 10px;border-radius:18px}
-.testG h3{flex:1;padding:4px 10px}.testG b{min-height:44px;font-size:14px;width:85%;margin-top:16px}
+
+
+
+
 .tabsG{display:flex;overflow:auto;justify-content:safe center;gap:8px;margin-top:20px;scrollbar-width:none}
 .tabsG button{padding:10px 15px;border-radius:25px;font-size:14px}
 .tabsG [aria-pressed=true]{background:#ddeada}
@@ -42,7 +42,7 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 .overG{font-size:10px}.garden h1{font-size:clamp(31px,9vw,40px);margin:9px auto;width:95%}
 .garden p{font-size:14px;margin:8px auto 16px}
 .seeds{gap:6px}.garden .seed{font-size:15px;border-radius:12px;padding-bottom:7px}.seed .paint{width:min(15vw,68px)}
-.garden #grow{margin-top:16px;min-height:48px}.blockG{margin:32px auto 44px}.garden h2{font-size:32px}.testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.testG a>div{padding:6px}.testG span{font-size:10px;padding:4px 7px}.testG a{padding-bottom:10px}.garden h3{font-size:19px;margin-top:8px}.testG b{font-size:13px;margin-top:10px}.guidesG{grid-template-columns:1fr}#listG{grid-template-columns:repeat(4,minmax(0,1fr));font-size:16px;gap:16px 8px}
+.garden #grow{margin-top:16px;min-height:48px}.blockG{margin:32px auto 44px}.garden h2{font-size:32px}.testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.garden h3{font-size:19px;margin-top:8px}.testG b{font-size:13px;margin-top:10px}.guidesG{grid-template-columns:1fr}#listG{grid-template-columns:repeat(4,minmax(0,1fr));font-size:16px;gap:16px 8px}
 }
 
 .garden .seed{display:block;color:#204936}
@@ -59,3 +59,32 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 .guidesG a:hover strong{text-decoration:underline}
 .lastG h2{margin-bottom:22px}
 @media(max-width:740px){#scenesG{grid-template-columns:1fr;gap:8px}.contrastG{padding:26px 0 12px}.contrastG .tabsG button{padding-inline:14px}.garden :is(#scenesG,.guidesG) h3{font-size:22px}.guidesG{gap:30px}}
+
+.garden .lineG{display:block;width:64px;height:auto;aspect-ratio:1;margin:0 auto 12px}
+.garden .pond{background:#fbfafc;border-block:1px solid #ede9ef}
+.garden .seeds{max-width:730px;width:100%;gap:18px 8px}
+.garden .seed,#listG a{border:none;box-shadow:none;background:transparent;color:#453f69;font:600 17px/1.3 system-ui;padding:8px 0}
+.garden .seed:hover,#listG a:hover,.garden .seed:focus-visible{background:#eeeaf4;text-decoration:none;border-radius:12px}
+.railG .lineG{width:26px;margin:0;stroke-width:1.65}
+.garden .railG a{gap:9px}
+#listG .lineG{width:54px}
+.garden .testG{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.testG a{display:grid;grid-template-columns:34% 1fr;gap:20px;align-items:center;text-align:left;border-top:1px solid #dce4dc;padding:22px 0}
+.garden .testG a:hover{text-decoration:none}
+.testG .thumbG{position:relative;overflow:hidden;aspect-ratio:1;border-radius:12px}
+.thumbG:before{content:"";position:absolute;inset:0 -25%;background:url(covers.webp) 0 0/200% 300%;background-position:inherit}
+.testG span{font:650 11px system-ui;text-transform:uppercase;letter-spacing:1.4px;color:#59765f}
+.testG h3{margin:4px 0 0;font-size:23px;line-height:1.14;text-wrap:pretty}
+.testG .copyG p{font:15px/1.45 system-ui;margin:7px 0 12px}
+.garden .testG b{width:fit-content;margin:0;min-height:44px;padding:0 18px;font-size:14px;box-shadow:none}
+@media(max-width:880px){.garden .testG{grid-template-columns:1fr;max-width:580px}}
+@media(max-width:740px){
+.garden .seed,#listG a{font-size:14px;overflow-wrap:anywhere}
+.garden .seeds{gap:12px 4px}
+.garden .seed .lineG,#listG .lineG{width:min(12vw,54px);margin-bottom:8px}
+.testG a{gap:14px;padding:16px 0}
+.testG h3{font-size:20px}
+.testG .copyG p{font-size:14px;margin:6px 0 10px}
+.testG .thumbG{aspect-ratio:4/5}
+.thumbG:before{inset:0 -43.75%}
+}
