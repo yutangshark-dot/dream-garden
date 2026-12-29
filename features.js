@@ -8,7 +8,7 @@ articles.push(
 ['Find a patch of color','Picture a red coat on a crowded train. Write down what first drew your eye and what was nearby.','Compare it with the background','If everyone wore red, the coat might have helped someone blend in. Against a sea of gray it could have made them easy to follow. Add a third color from the edges of the scene.','Make it personal','Try finishing “That shade reminds me of…” before looking up any color symbolism. If you remember no color, compare light and shade instead.'],
 ['List the roles','In a dream about missing a train, a friend might hold the door while a stranger carries your bag. Write a verb beside each name.','Swap two people','Imagine the stranger holding the door and the friend taking your bag. Does one version feel awkward? Which gesture did you expect from your friend?','Keep the distinction clear','Your dream gives you a scene to think about. It cannot tell you what your friend secretly thinks.'],
 ['Freeze the last frame','Imagine a boat pulling away while you stand on the dock. Note the last sound you remember.','Write two continuations','In one, call the boat back. In the other, turn around and find a path along the shore. Give each ending one smell, sound or texture.','Compare the choices','Which ending feels like a relief? Make a note of what changed, keeping the invented endings separate from the dream.'])
-const tests=['Decode my dream','Your dream personality','Which symbol represents you?','How vivid are your dreams?','What’s your dream world?','How much do you remember?']
+const tests=['Inside Your Dream','Your dream personality','Which symbol represents you?','How vivid are your dreams?','What’s your dream world?','How much do you remember?']
 const playIcon='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2Q4 1 5 1.6L14 7.3Q15 8 14 8.7L5 14.4Q4 15 4 14Z"/></svg>'
 function tiles(){
 return '<div class="tiles tests">'+tests.map((t,i)=>`<a href="#test${i}" style="--tone:${['#514378','#305c59','#88482e','#514378','#305c59','#514378'][i]}">
@@ -75,7 +75,7 @@ const bridges=[
 function testLinks(active){
  if(active===0)return decodeLayoutG()
  const order=[0,1,2,4,6,13,36,18,3,11,29,43]
- const shortNames=['Decode my dream','Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall']
+ const shortNames=['Inside Your Dream','Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall']
  const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 4 6 6-6 6"/></svg>'
  const rail=(id,label,items)=>`<nav aria-label="${label}" class="testRail"><strong>${label}</strong><button aria-label="Previous ${label.toLowerCase()}" onclick="slideRail('${id}',-1)">${arrow}</button><div id="${id}">${items}</div><button aria-label="Next ${label.toLowerCase()}" onclick="slideRail('${id}',1)">${arrow}</button></nav>`
  return `<div class="testLinks">${rail('symbolRail','Dream symbols',order.map(i=>`<a href="#d${i}">${art(i)}${titleFor(i)}</a>`).join('')+'<a href="#dictionary">All 48 →</a>')}${rail('quizRail','Other tests',tests.map((t,i)=>i===active?'':`<a href="#test${i}" aria-label="${t}">${playIcon}${shortNames[i]}</a>`).join(''))}</div><div id="testBody"></div>`
@@ -155,7 +155,7 @@ function renderQuiz(){
  <div class="dcText"><section><h2>${['','One scene, three instincts','Three symbols in one scene','A beach you can feel','Mixing landscapes','What counts as a memory?'][test]}</h2><p>${info[4]}</p></section>
  <section><h2>Possible results</h2><p>${rules}</p>${cards.map(([x,y,id])=>`<details><summary>${x}</summary><p>${y}</p><a class="more" href="#d${id}">${data[id][0]} in dreams →</a></details>`).join('')}</section>
  <section><h2>Try this in your journal</h2><p>${info[5]}</p></section><section><h2>${q}</h2><p>${a}</p></section>
- <section><h2>Keep exploring</h2><div class="dcMore"><a href="#test${next}">${tests[next]} →</a><a href="#test0">Decode my dream →</a><a href="#dictionary">Browse dream symbols →</a></div></section></div></section>`
+ <section><h2>Keep exploring</h2><div class="dcMore"><a href="#test${next}">${tests[next]} →</a><a href="#test0">Inside Your Dream →</a><a href="#dictionary">Browse dream symbols →</a></div></section></div></section>`
 }
 const $=id=>document.getElementById(id)
 let daily,topic,version
@@ -245,7 +245,7 @@ $('pages').innerHTML=count>1?Array.from({length:count},(_,i)=>`<button aria-labe
 if(scroll)$('categories').scrollIntoView()
 }
 const directoryTests=[
- ['Decode my dream','M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M10.5 7v7M7 10.5h7'],
+ ['Inside Your Dream','M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M10.5 7v7M7 10.5h7'],
  ['Personality','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0'],
  ['Symbol quiz','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z M19 2v5M16.5 4.5h5'],
  ['Dream vividness','M2 12Q12-3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
@@ -260,7 +260,7 @@ main.innerHTML=`<div class="directory"><div class="crumb"><a href="#">Home</a> /
 <div class="folio" aria-hidden="true">${art(6)}${art(7)}${art(4)}</div></div>
 <div id="categories" aria-label="Categories" role="group"></div>
 <div id="entries" aria-live="polite"></div><div id="pages" role="group" aria-label="Pages"></div>
-<div class="other"><h2>Only remember a feeling?</h2><p>Start with a related image and see how the mood changes the reading.</p><a class="more" href="#test0">Decode my dream →</a></div>
+<div class="other"><h2>Only remember a feeling?</h2><p>Start with a related image and see how the mood changes the reading.</p><a class="more" href="#test0">Inside Your Dream →</a></div>
 <h2>Dream guides</h2>${guides()}</div>`
 $('entries').addEventListener('click',e=>{if(e.target.closest('a'))restoreY=window.scrollY})
 browse(shelf,page)
@@ -441,27 +441,28 @@ function dreamPick(i){
 if(picked.includes(i)){picked=picked.filter(n=>n!==i);delete events[i]}
 else if(picked.length<2)picked.push(i)
 else return
-drawDream(0,true)
+drawDream(1,true)
 }
-function dreamNext(){if(!picked.length||dreamStep===1&&picked.some(i=>events[i]==null)||dreamStep===2&&emotionIndex<0)return;drawDream(dreamStep+1)}
+function readyG(step){return [emotionIndex>=0,picked.length>0,picked.length>0&&picked.every(i=>events[i]!=null)][step]}
+function dreamNext(){if(readyG(dreamStep))drawDream(dreamStep+1)}
 function drawDream(step,stay=false){
 const switchingG=!stay && !!document.querySelector('#studyG .dcWork')
 dreamStep=step
-document.title='Decode my dream · Dream Traces'
-const valid=[picked.length>0,picked.every(i=>events[i]!=null),emotionIndex>=0][step]
+document.title='Inside Your Dream · Dream Traces'
+const valid=readyG(step)
 let html=''
 
-if(step===0){
+if(step===1){
  const open=stay?Array.from(document.querySelectorAll('.foldG[open]'),el=>+el.dataset.group):[dreamGroup]
  html=`<h2>What was in your dream?</h2><p>Pick one or two symbols from any category.</p>
  ${dreamGroups.map(([name,ids],k)=>`<details class="foldG" data-group="${k}" ${open.includes(k)?'open':''}><summary>${name}<small>${ids.length}</small></summary><div class="tilesG">${ids.map(i=>`<button aria-pressed="${picked.includes(i)}" ${picked.length===2&&!picked.includes(i)?'disabled':''} onclick="dreamGroup=${k};dreamPick(${i})">${painting(i)}${titleFor(i)}</button>`).join('')}</div></details>`).join('')}`
 }
-if(step===1)html=`<h2>What happened?</h2><p>Pick one scene for each symbol. It’s fine to leave it unknown.</p>${picked.map(i=>`<div class="sceneG"><h3>${painting(i)}${titleFor(i)}</h3>${[...scenes[i],'I don’t remember what happened'].map((s,j)=>`<button aria-pressed="${events[i]===j}" onclick="events[${i}]=${j};drawDream(1,true)">${s}</button>`).join('')}</div>`).join('')}`
-if(step===2)html=`<h2>Which feeling stayed with you?</h2><p>Choose the feeling you remember most clearly.</p><div class="facesG">${[...mood,'Unsure'].map((m,j)=>`<button aria-pressed="${j===emotionIndex}" onclick="emotionIndex=${j};drawDream(2,true)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="${['M7 8l3-2m4 0 3 2M9 10v1m6-1v1M9 17q3-5 6 0','M6 10q2 2 4 0m4 0q2 2 4 0M10 15q2 2 4 0','M7 8l3-1m4 2h3M9 11v1m6-1v1m-5 4 4-1','M6 10q2-4 4 0m4 0q2-4 4 0M7 14h10q-5 8-10 0','M7 10l3-2m4 0 3 2M9 12h.1m6 0h.1M9 17q3-3 6 0','M8 9v1m8-1v1M10 16a2 3 0 1 0 4 0a2 3 0 1 0-4 0','M6 9q2 3 4 0m4 0q2 3 4 0M8 14q4 5 8 0','M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.1'][j]}"/></svg>${m}</button>`).join('')}</div>`
+if(step===2)html=`<h2>What happened?</h2><p>Pick one scene for each symbol. It’s fine to leave it unknown.</p>${picked.map(i=>`<div class="sceneG"><h3>${painting(i)}${titleFor(i)}</h3>${[...scenes[i],'I don’t remember what happened'].map((s,j)=>`<button aria-pressed="${events[i]===j}" onclick="events[${i}]=${j};drawDream(2,true)">${s}</button>`).join('')}</div>`).join('')}`
+if(step===0)html=`<h2>How did you wake up feeling?</h2><p>Go with your first impression. Unsure is fine.</p><div class="facesG">${[...mood,'Unsure'].map((m,j)=>`<button aria-pressed="${j===emotionIndex}" onclick="emotionIndex=${j};drawDream(0,true)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="${['M7 8l3-2m4 0 3 2M9 10v1m6-1v1M9 17q3-5 6 0','M6 10q2 2 4 0m4 0q2 2 4 0M10 15q2 2 4 0','M7 8l3-1m4 2h3M9 11v1m6-1v1m-5 4 4-1','M6 10q2-4 4 0m4 0q2-4 4 0M7 14h10q-5 8-10 0','M7 10l3-2m4 0 3 2M9 12h.1m6 0h.1M9 17q3-3 6 0','M8 9v1m8-1v1M10 16a2 3 0 1 0 4 0a2 3 0 1 0-4 0','M6 9q2 3 4 0m4 0q2 3 4 0M8 14q4 5 8 0','M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.1'][j]}"/></svg>${m}</button>`).join('')}</div>`
 if(step===3)html=dreamReading()
 const focus=stay?document.activeElement?.getAttribute('onclick'):null
 $('testBody').innerHTML=`<section class="decoder"><div class="dcWork ${step===3?'finished':''}">${step===3?'':`<div class="meterG"><progress value="${step+1}" max="3" aria-label="Step"></progress>${step+1} / 3</div>`}${html}
-${step===3?'':`<div class="dcBar">${step===0?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:`<button onclick="drawDream(${step-1})">← Back</button>`}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Continue','Continue','See my reading'][step]} →</button></div>`}
+${step===3?'':`<div class="dcBar">${step===1?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:''}${step?`<button onclick="drawDream(${step-1})">← Back</button>`:''}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Continue','Continue','See my reading'][step]} →</button></div>`}
 </div>${decodeNotesG(step)}</section>`
 if(switchingG){
  const panel=document.querySelector('#studyG .dcWork')
@@ -483,7 +484,7 @@ if(pair){
 const t=theme(i,a),u=theme(j,b)
 joint=`<h3>Reading the two symbols together</h3><p>${[i,j].includes(0)&&[i,j].includes(5)?'A house gives the snake a very personal setting. If you moved the encounter outdoors, would it feel less like an intrusion?':[i,j].includes(0)&&[i,j].includes(2)?'Think about the order of the two images. Did the water change how close you felt to the snake, or did the snake change how safe the water seemed?':t===u?'Both images invite you to think about '+t+'. Were you in the same position both times, or did your role change?':'Try reading these scenes as a shift from '+t+' to '+u+'. Which image came closest to the feeling you remember?'} </p>`
 }
-return `<div class="dcReading"><small>Your reading · ${m}</small><h2>${picked.map(titleFor).join(' & ')}</h2>${lines}${joint}<h3>${emotionIndex===7?'A detail to revisit':'Feeling '+m.toLowerCase()}</h3><p>${clue}</p><p>${feelingExamples[emotionIndex]}</p><blockquote>${a===3?'If you drew the image from memory, which detail would you draw first?':prompt}</blockquote></div><div class="dcActions"><button onclick="drawDream(2)">Edit answers</button><button class="cta" onclick="picked=[];decode()">Start again</button><a class="more" href="#tests">More tests →</a></div>`
+return `<div class="dcReading"><small>Your reading · ${m}</small><h2>${picked.map(titleFor).join(' & ')}</h2><p class="recapG">${emotionIndex===7?'The feeling is hard to name.':'You woke up feeling '+m.toLowerCase()+'.'} ${picked.every(n=>events[n]===3)?'You remember the images more clearly than what happened next.':'What stayed with you most was '+picked.filter(n=>events[n]!==3).map(n=>'“'+scenes[n][events[n]]+'”').join(' and ')+'.'}</p>${lines}${joint}<h3>${emotionIndex===7?'A detail to revisit':'Feeling '+m.toLowerCase()}</h3><p>${clue}</p><p>${feelingExamples[emotionIndex]}</p><blockquote>${a===3?'If you drew the image from memory, which detail would you draw first?':prompt}</blockquote></div><div class="dcActions"><button onclick="drawDream(2)">Edit answers</button><button class="cta" onclick="picked=[];decode()">Start again</button><a class="more" href="#tests">More tests →</a></div>`
 }
 
 const feelingExamples=[
@@ -601,7 +602,7 @@ const siteNotes={
  about:['About Us','About Dream Traces','Sometimes the only thing you remember is a door you couldn’t open, a voice in another room or the relief of reaching the shore. One detail is enough to begin.',[
  ['Start with the part that stayed with you','Dream Traces is an English-language collection of dream symbols, short exercises and interactive tests. We built it around a familiar morning problem. By the time you try to explain a dream, most of the story has already slipped away.','If you remember a single image, find it in the <a href="#dictionary">dream dictionary</a>. Each of the 48 entries offers several scenes to compare. If you remember how you felt but can’t place the image, try the feeling prompts on our <a href="#">home page</a>.'],
  ['Why the details matter','Imagine two people dreaming of the same locked door. One is outside, trying to get home. The other is inside, relieved that the lock works. The first person might be thinking about belonging. The second might be thinking about privacy.','That difference is why our readings ask what happened, what you did and how you felt. Sometimes the simplest explanation fits best. You might have spent yesterday looking for your keys.'],
- ['What happens when you take a test','Our six tests explore different parts of the experience. You can put two symbols together, follow a short story, choose images, rate sensory details, build a dream landscape or look back over a week of memories.','In <a href="#test0">Decode my dream</a>, your choices select written passages about scenes and feelings. The other tests use recorded choices, counts or simple scores. You can change an answer and see what changes in the result. No live AI service reads your answers.'],
+ ['What happens when you take a test','Our six tests explore different parts of the experience. You can put two symbols together, follow a short story, choose images, rate sensory details, build a dream landscape or look back over a week of memories.','In <a href="#test0">Inside Your Dream</a>, your choices select written passages about scenes and feelings. The other tests use recorded choices, counts or simple scores. You can change an answer and see what changes in the result. No live AI service reads your answers.'],
  ['How we put a guide together','Our <a href="#guides">guides</a> use short examples to make a question easier to try for yourself. A passage labeled “Example dream note” is an illustrative scene created for the article. It is not a submission from a reader.','We use AI tools to help draft and organize material and create illustrations. We distinguish personal interpretations from research findings and describe religious or historical readings in their own context. A reference about dream recall does not establish a universal meaning for a symbol.'],
  ['A place for your own reading','You are welcome to leave a detail unexplained. If you want to return to it, try the <a href="#guide1">three-line journal exercise</a> in a notebook you control. Dream Traces does not maintain a personal dream archive.'],
  ['Corrections and questions','If a passage is unclear, a source is missing or a link no longer works, send the page title, link and the line you would like us to check. You can leave out personal details about your dream.']
@@ -685,12 +686,12 @@ function decodeLayoutG(){
  return `<div id="studyG">
  <div class="quickStudy">${symbols([0,1,2,3,4])}</div>
  <div class="otherStudy"><h2>More dream tests</h2><div>${tests.slice(1).map((t,k)=>'<a href="#test'+(k+1)+'">'+print(k+1)+'<span>'+['Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall'][k]+'<small>'+['6 scenes','Pick 3 symbols','6 sliders','Build a story','7 days'][k]+' →</small></span></a>').join('')}</div></div>
- <div class="workStudy"><div class="crumb"><a href="#">Home</a> / <a href="#tests">Dream tests</a> / Decode my dream</div>
- <div class="leadStudy">${print(0)}<div><small>3 STEPS &nbsp; · &nbsp; ABOUT 1 MIN</small><h1>Decode my dream</h1><p>Turn a few details from last night into a personal reading.</p></div></div>
+ <div class="workStudy"><div class="crumb"><a href="#">Home</a> / <a href="#tests">Dream tests</a> / Inside Your Dream</div>
+ <div class="leadStudy">${print(0)}<div><small>3 STEPS &nbsp; · &nbsp; ABOUT 1 MIN</small><h1>Inside Your Dream</h1><p>A feeling and one image are enough to begin.</p></div></div>
  <div id="testBody"></div></div>
  <div class="linksStudy"><h2>Related dream symbols</h2><div>${symbols([6,12,18,9,10,13,5,29])}</div><a href="#dictionary">All 48 symbols →</a><h2>Recommended guides</h2>${[0,1,2].map(i=>'<a class="readStudy" href="#guide'+i+'">'+notes[i][0]+' →</a>').join('')}</div></div>`
 }
 function decodeNotesG(step){
  const body=readingRoom(step).split('<section><h2>Keep exploring')[0]
- return '<div class="howStudy"><h2>How it works</h2><div><p><b>01 · Symbol</b>Start with the image you’d mention first over breakfast.</p><p><b>02 · Scene</b>Choose the closest action or leave it unknown.</p><p><b>03 · Feeling</b>Pick the mood that lingered after you woke up.</p></div></div>'+body.replace('Three clues to look for','A closer look at your dream').replace('Try these short examples. Each starts with a dream fragment and shows how one detail can change its meaning.','Your choices bring together short, prewritten reflections. See how a single detail can change a reading in these examples.')+'</div>'
+ return '<div class="howStudy"><h2>How it works</h2><div><p><b>01 · Feeling</b>Start with the mood you woke up in.</p><p><b>02 · Symbol</b>Pick one or two images that stayed with you.</p><p><b>03 · Scene</b>Choose what happened or leave it open.</p></div></div>'+body.replace('Three clues to look for','A closer look at your dream').replace('Try these short examples. Each starts with a dream fragment and shows how one detail can change its meaning.','Your choices bring together short, prewritten reflections. See how a single detail can change a reading in these examples.')+'</div>'
 }

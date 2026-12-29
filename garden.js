@@ -51,7 +51,7 @@ const glyphsG=[
 ]
 const labelG=i=>i===1?'Teeth':titleFor(i)
 const painting=i=>'<svg class="lineG" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphsG[i]+'"/></svg>'
-const descriptionsG=['Explore a symbol, a scene and a feeling in three steps.','Follow six scenes to find your dream role.','Choose three clues to reveal your symbol.','Rate six details, from color to touch.','Build a dream landscape in six choices.','Track the details you recall over a week.']
+const descriptionsG=['Start with a feeling and piece together last night’s dream.','Follow six scenes to find your dream role.','Choose three clues to reveal your symbol.','Rate six details, from color to touch.','Build a dream landscape in six choices.','Track the details you recall over a week.']
 const guideIntros=[
 'Start with the action you remember best. A worked example shows how to connect a familiar image with the choice you made in the dream.',
 'Capture a fading dream in three short lines. A place, an action and a feeling are enough to start a journal you can return to.',
@@ -107,7 +107,7 @@ openIndex=function(){
  document.title='Dream dictionary · Dream Traces'
  main.innerHTML=`<div class="atlasG">
  <div class="quizShelfG"><div class="quizCaptionG"><strong>Dream tests</strong><div><button type="button" aria-label="Previous tests" aria-controls="quizRowG" disabled>←</button><button type="button" aria-label="More tests" aria-controls="quizRowG">→</button></div></div>
- <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
+ <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Inside Your Dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
  <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
  <h1>Dream dictionary</h1>
  <p>Browse 48 dream symbols.</p>
@@ -117,7 +117,7 @@ openIndex=function(){
  <h2>How to use this dream dictionary</h2>
  <p>Start with the detail you can still picture. The 48 symbols here are grouped by theme, with names in alphabetical order within each group. Open one to read about different ways it can appear in a dream.</p>
  <p>Suppose you dreamed of a dog outside your childhood home. Was it waiting for you, or blocking the door? Start with <a href="#d12">Dogs</a> if you remember its behavior most clearly. If the surprise was finding yourself back home, try <a href="#d5">Houses</a> first.</p>
- <p>Your own memories matter. If two images seem equally important, <a href="#test0">Decode my dream</a> lets you explore them together with the feeling you woke up with.</p>
+ <p>Your own memories matter. If two images seem equally important, <a href="#test0">Inside Your Dream</a> lets you explore them together with the feeling you woke up with.</p>
  </div></div>`
  const row=$('quizRowG'),[prev,next]=row.parentElement.querySelectorAll('button')
  const sync=()=>{prev.disabled=row.scrollLeft<2;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2}
@@ -152,7 +152,7 @@ function detailG(d){
  <p>Sometimes a small detail changes the whole reading. Compare the scene you chose with the other possibilities below.</p>
  ${d[3].map((s,k)=>`<div data-other="${k}"><h3>${s}</h3><p>${sceneNotes[idx][k]}</p><blockquote>${d[4][k]}</blockquote></div>`).join('')}
  <h2>Was there another symbol?</h2><p>Pair ${titleFor(idx).toLowerCase()} with another image from your dream. Follow the scene they shared and see how your feelings connect them.</p>
- <a class="pairLinkG" href="#test0" onclick="carrySymbolG=idx">Decode my dream →</a>
+ <a class="pairLinkG" href="#test0" onclick="carrySymbolG=idx">Inside Your Dream →</a>
  <a class="returnG" href="#dictionary">Browse all 48 symbols →</a></div></article>`
  read()
 }

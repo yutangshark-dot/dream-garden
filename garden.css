@@ -310,3 +310,8 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 @media(max-width:700px){.tilesG{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#studyG .dcWork .tilesG button{font-size:12px;padding:10px 2px}#studyG .dcWork .facesG button{font-size:14px;padding:14px 7px}#studyG .dcReading .dcLine{display:block}}
 
 #studyG .dcWork{scroll-margin-top:74px}
+
+#studyG .dcWork .facesG button{padding:10px 12px}
+#studyG .facesG{padding-bottom:0;margin-bottom:12px}
+#studyG .dcBar>button:not(.cta){border:none;background:none;min-height:38px}
+#studyG .dcReading .recapG{font:italic 20px/1.5 Georgia;color:#345d4b;background:#eff6ed;padding:18px}
