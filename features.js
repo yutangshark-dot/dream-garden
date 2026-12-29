@@ -75,7 +75,47 @@ const bridges=[
  ['The last lock opens onto a busy street.','The engraving spells the name of a city.','The owner leads you into a crowded square.'],
  ['Your echo comes back as a wave.','You hear surf beneath the pavement.','Your friends point to a boat at the curb.']]
 function testLinks(active){return decodeLayoutG(active)}
+let triedG=false
+function missingG(){
+ if(test===0){
+  if(dreamStep===0)return emotionIndex<0?'Pick a feeling, or choose “Unsure”.':''
+  if(dreamStep===1)return picked.length?'':'Pick at least one dream symbol.'
+  const names=picked.filter(i=>events[i]==null).map(titleFor)
+  return names.length?'Choose a scene for '+names.join(' and ')+'.':''
+ }
+ if(test===2){
+  const n=3-answers.length
+  return n?'Pick '+n+(n===3?' ':' more ')+(n===1?'object':'objects')+' to reveal your symbol.':''
+ }
+ if(test<3)return ''
+ const labels=test===3?senses:test===4?slots:memories
+ const todo=labels.filter((_,i)=>answers[i]===null)
+ if(!todo.length)return ''
+ const first=todo[0]
+ return (todo.length===1?'One answer left. ':todo.length+' answers left. ')+(test===3?'Rate '+first:test===4?'Choose an option for '+first:'Choose a day count for “'+first+'”')+'.'
+}
+function noticeG(){
+ const msg=triedG?missingG():''
+ if(!msg)triedG=false
+ return '<aside class="hintG" role="alert" id="hintG" '+(msg?'':'hidden')+'><span>'+msg+'</span><button type="button" onclick="showMissingG()">Show me ↑</button></aside>'
+}
+function showMissingG(){
+ let target=document.querySelector('#studyG .missingG')
+ if(!target)return
+ if(target.tagName==='DETAILS')target.open=true
+ target.scrollIntoView({block:'center',behavior:'instant'})
+ target.querySelector('button:enabled')?.focus({preventScroll:true})
+}
+function flagG(){
+ triedG=true
+ const note=document.getElementById('hintG')
+ note.hidden=false
+ note.querySelector('span').textContent=missingG()
+ const nodes=document.querySelectorAll('#studyG .facesG,#studyG .foldG,#studyG .sceneG,#studyG .relicG,#studyG .promptG')
+ nodes.forEach((el,i)=>el.classList.toggle('missingG',test>=3?answers[i]===null:test===0&&dreamStep===2?events[picked[i]]==null:true))
+}
 function answer(){
+ triedG=false
  quizPage=0
  answers=[[],[],[],Array(6).fill(null),Array(6).fill(null),Array(6).fill(null)][test]
  renderQuiz()
@@ -94,11 +134,12 @@ function act(i,v){
  else if(answers.length<3)answers.push(i)
  }else answers[i]=v
  redrawQuiz('pick'+i+(test===2?'':'-'+v))
+ if(triedG)flagG()
 }
 function completeG(){return test===2?answers.length===3:answers.every(v=>v!==null)}
 function finishQuiz(){
- if(!completeG())return
- quizPage=3;redrawQuiz()
+ if(!completeG())return flagG()
+ triedG=false;quizPage=3;redrawQuiz()
 }
 function editQuiz(){if(test===1)answers.pop();quizPage=0;redrawQuiz()}
 function worldLine(rows){
@@ -126,7 +167,7 @@ function renderQuiz(){
  'Add the six ratings. Scores of 0–20, 21–40 and 41–60 describe increasing sensory detail in this one dream. These are informal ranges.',
  'Each choice contributes one vote for forest, city or coast. The most frequent setting leads. Ties keep all leading places.',
  'Add the six counts. The ranges are 0–14, 15–28 and 29–42. The same morning can count toward several details.'][test]
- const finish=label=>`<div class="dcBar"><button class="cta" onclick="finishQuiz()" ${!completeG()?'disabled':''}>${label} →</button></div>`
+ const finish=label=>`<div class="dcBar">${noticeG()}<button class="cta" onclick="finishQuiz()">${label} →</button></div>`
  let html=''
  if(quizPage!==3){
  if(test===1){
@@ -448,12 +489,12 @@ else return
 drawDream(1,true)
 }
 function readyG(step){return [emotionIndex>=0,picked.length>0,picked.length>0&&picked.every(i=>events[i]!=null)][step]}
-function dreamNext(){if(readyG(dreamStep))drawDream(dreamStep+1)}
+function dreamNext(){if(!readyG(dreamStep))return flagG();drawDream(dreamStep+1)}
 function drawDream(step,stay=false){
 const switchingG=!stay && !!document.querySelector('#studyG .dcWork')
 dreamStep=step
 document.title='Inside Your Dream · Dream Traces'
-const valid=readyG(step)
+if(!stay)triedG=false
 let html=''
 
 if(step===1){
@@ -466,8 +507,9 @@ if(step===0)html=`<h2>How did you wake up feeling?</h2><p>Go with your first imp
 if(step===3)html=dreamReading()
 const focus=stay?document.activeElement?.getAttribute('onclick'):null
 $('testBody').innerHTML=`<section class="decoder"><div class="dcWork ${step===3?'finished':''}">${step===3?'':`<div class="meterG"><progress value="${step+1}" max="3" aria-label="Step"></progress>${step+1} / 3</div>`}${html}
-${step===3?'':`<div class="dcBar">${step===1?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:''}${step?`<button onclick="drawDream(${step-1})">← Back</button>`:''}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Continue','Continue','See my reading'][step]} →</button></div>`}
+${step===3?'':`<div class="dcBar">${step===1?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:''}${step?`<button onclick="drawDream(${step-1})">← Back</button>`:''}${noticeG()}<button class="cta" onclick="dreamNext()">${['Continue','Continue','See my reading'][step]} →</button></div>`}
 </div>${decodeNotesG(step)}</section>`
+if(triedG)flagG()
 if(switchingG){
  const panel=document.querySelector('#studyG .dcWork')
  const top=panel.getBoundingClientRect().top
