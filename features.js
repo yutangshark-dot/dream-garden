@@ -8,11 +8,13 @@ articles.push(
 ['Find a patch of color','Picture a red coat on a crowded train. Write down what first drew your eye and what was nearby.','Compare it with the background','If everyone wore red, the coat might have helped someone blend in. Against a sea of gray it could have made them easy to follow. Add a third color from the edges of the scene.','Make it personal','Try finishing “That shade reminds me of…” before looking up any color symbolism. If you remember no color, compare light and shade instead.'],
 ['List the roles','In a dream about missing a train, a friend might hold the door while a stranger carries your bag. Write a verb beside each name.','Swap two people','Imagine the stranger holding the door and the friend taking your bag. Does one version feel awkward? Which gesture did you expect from your friend?','Keep the distinction clear','Your dream gives you a scene to think about. It cannot tell you what your friend secretly thinks.'],
 ['Freeze the last frame','Imagine a boat pulling away while you stand on the dock. Note the last sound you remember.','Write two continuations','In one, call the boat back. In the other, turn around and find a path along the shore. Give each ending one smell, sound or texture.','Compare the choices','Which ending feels like a relief? Make a note of what changed, keeping the invented endings separate from the dream.'])
-const tests=['Inside Your Dream','Your dream personality','Which symbol represents you?','How vivid are your dreams?','What’s your dream world?','How much do you remember?']
+const tests=['Inside Your Dream','Who Are You in Dreams?','Your Hidden Symbol','How Real Are Your Dreams?','Build Your Dreamscape','The Morning After']
+const hintsG=['3 steps','6 scenes','Pick 3','6 ratings','6 choices','7-day recall']
+const leadsG=['A feeling and one image are enough to begin.','Follow your instincts through six scenes. Each choice leads into the next.','Keep three things you’d bring back from a dream. Tap again to put one back.','Think of one dream. Rate each sense from absent to as clear as waking life.','Choose six details and watch a little story take shape.','Think back over the last seven days. How often did each detail stay with you?']
 const playIcon='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2Q4 1 5 1.6L14 7.3Q15 8 14 8.7L5 14.4Q4 15 4 14Z"/></svg>'
 function tiles(){
 return '<div class="tiles tests">'+tests.map((t,i)=>`<a href="#test${i}" style="--tone:${['#514378','#305c59','#88482e','#514378','#305c59','#514378'][i]}">
-<div class="cover" style="--pos:${i%2?99:1}% ${[.6,50,99.4][Math.floor(i/2)]}%"><span>${['3 steps','6 scenes','Pick 3','6 sliders','Story builder','7 days'][i]}</span></div>
+<div class="cover" style="--pos:${i%2?99:1}% ${[.6,50,99.4][Math.floor(i/2)]}%"><span>${['3 steps','6 scenes','Pick 3','6 ratings','Story builder','7 days'][i]}</span></div>
 <h3>${t}</h3><strong>${playIcon} Start test</strong></a>`).join('')+'</div>'
 }
 function surpriseTest(){location.hash='test'+Math.floor(Math.random()*tests.length)}
@@ -37,21 +39,21 @@ const profiles=[null,
 'Can a symbol mean something different to me?|Yes. A closed door might mean welcome privacy after a noisy day or a frustrating delay when you are late. Your own association is worth writing down before reading a dictionary entry.',
 'Picture moonlight on a flooded doorstep. If the light stayed with you, try describing what it revealed. If the threshold mattered, ask who could enter. If the water stood out, remember whether it was rising.',
 'Write three words you associate with your symbol. Cross out the most obvious one. Use the remaining two to give your dream a title.'],
-['Sight|Sound & touch|Body','Move the six sliders for one recent dream. Leave a sense at zero if it was absent.',
+['Sight|Sound & touch|Body','Rate six senses for one recent dream. Leave a sense at zero if it was absent.',
 'Soft outlines|You may have a strong sense of what happened with very few sensory details. Start with one object you knew was there. Did you actually see its shape, or simply know its name?|6',
 'Selective detail|Some parts of the scene came through more clearly than others. Put the sharpest detail beside the faintest one. Could you hear someone clearly even when you could barely see them?|2',
 'Rich sensations|Several parts of the dream felt distinct. Rebuild a few seconds around one sensation. What changed just before you noticed it, and what happened next?|4',
 'Does a missing sound lower my score?|Yes. This scale counts the range of details you can describe, so an intensely vivid but silent dream can have a modest total. Read the individual ratings alongside it.',
 'You might know you were walking on a beach without seeing the sand. You might also feel every grain underfoot while the entire shore looks blurry. Rate the texture and the view separately.',
 'Describe a few seconds without using the names of objects. Try “cold against my palm, with a low hum.” Stop when you run out of details you actually remember.'],
-['Path|Atmosphere|Arrival','Tap any underlined phrase to cycle through three alternatives. Keep changing the story until it feels like yours.',
+['Path|Atmosphere|Arrival','Pick one option in each row. Keep changing the story until it feels like yours.',
 'The hidden forest|A trail winds behind the last house. The farther you walk, the closer the branches lean, until there is just enough room for one traveler. What would you leave to mark the way back?|7',
 'The lantern city|A row of windows lights up ahead. Each one opens onto a different hour of the evening. Which window would you knock on, and who do you hope lives there?|5',
 'The floating coast|The shoreline moves a little each time you turn around. At low tide a second path appears across the sand. Would you follow it if you had to return by boat?|2',
 'What if my choices come from several places?|Keep them together. A piano on an empty pier can be more memorable than a perfectly matched seaside scene. Your choices below the result preserve those unexpected combinations.',
 'A treehouse above the sea gives you both shelter and a long view. Move the same treehouse into a crowded square and notice how quickly the feeling of privacy changes.',
 'Draw a tiny map with just three marks. Show where you arrived, where you stopped and the place you would visit if you had one more minute.'],
-['Waking|Details|Later','Think about the past seven mornings. Rebuild your week from left to right, ending with today.',
+['Waking|Details|Later','Think about the past seven mornings. Choose a count for each detail.',
 'Small fragments|You may have a few pieces to work with. Keep a single word or feeling as a complete entry. Tomorrow, see if it brings back a place or a person.|6',
 'Familiar scenes|Some pieces stay available while others slip away. Try linking a place to one action in a short sentence, then check later which part you can still recall.|5',
 'Detailed recall|You report remembering several kinds of detail. Try writing two versions, one on waking and one at lunch. Compare them before filling any gaps.|2',
@@ -72,86 +74,88 @@ const bridges=[
  ['At the end of the tracks, you hear a purr.','A paw print appears on the map.','The passenger opens a wicker basket.'],
  ['The last lock opens onto a busy street.','The engraving spells the name of a city.','The owner leads you into a crowded square.'],
  ['Your echo comes back as a wave.','You hear surf beneath the pavement.','Your friends point to a boat at the curb.']]
-function testLinks(active){
- if(active===0)return decodeLayoutG()
- const order=[0,1,2,4,6,13,36,18,3,11,29,43]
- const shortNames=['Inside Your Dream','Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall']
- const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 4 6 6-6 6"/></svg>'
- const rail=(id,label,items)=>`<nav aria-label="${label}" class="testRail"><strong>${label}</strong><button aria-label="Previous ${label.toLowerCase()}" onclick="slideRail('${id}',-1)">${arrow}</button><div id="${id}">${items}</div><button aria-label="Next ${label.toLowerCase()}" onclick="slideRail('${id}',1)">${arrow}</button></nav>`
- return `<div class="testLinks">${rail('symbolRail','Dream symbols',order.map(i=>`<a href="#d${i}">${art(i)}${titleFor(i)}</a>`).join('')+'<a href="#dictionary">All 48 →</a>')}${rail('quizRail','Other tests',tests.map((t,i)=>i===active?'':`<a href="#test${i}" aria-label="${t}">${playIcon}${shortNames[i]}</a>`).join(''))}</div><div id="testBody"></div>`
-}
-function slideRail(id,dir){
- const el=$(id),end=el.scrollWidth-el.clientWidth
- el.scrollTo({left:dir>0&&el.scrollLeft>=end-2?0:dir<0&&el.scrollLeft<=2?end:el.scrollLeft+dir*el.clientWidth*.72,behavior:'smooth'})
-}
+function testLinks(active){return decodeLayoutG(active)}
 function answer(){
  quizPage=0
- answers=[[],[],[],Array(6).fill(0),[0,1,2,0,1,2],Array(6).fill(0)][test]
+ answers=[[],[],[],Array(6).fill(null),Array(6).fill(null),Array(6).fill(null)][test]
  renderQuiz()
 }
 function redrawQuiz(focus){
  renderQuiz()
- const panel=document.querySelector('.miniQuiz .dcWork')
+ const panel=document.querySelector('#studyG .dcWork')
  const target=focus?document.getElementById(focus):panel
- target.focus({preventScroll:true})
+ ;(target||panel).focus({preventScroll:true})
+ if(!focus && (panel.getBoundingClientRect().top<0 || panel.getBoundingClientRect().top>innerHeight*.6))panel.scrollIntoView({block:'start',behavior:'instant'})
 }
 function act(i,v){
  if(test===1){if(v<0)answers.pop();else if(answers.length<6)answers.push(v);quizPage=answers.length===6?3:0;return redrawQuiz()}
  if(test===2){
  if(answers.includes(i))answers=answers.filter(n=>n!==i)
  else if(answers.length<3)answers.push(i)
- }else if(test===4)answers[i]=(answers[i]+1)%3
- else if(test===5)answers[i]^=1<<v
- redrawQuiz('pick'+i+(test===5?'-'+v:''))
+ }else answers[i]=v
+ redrawQuiz('pick'+i+(test===2?'':'-'+v))
 }
+function completeG(){return test===2?answers.length===3:answers.every(v=>v!==null)}
 function finishQuiz(){
- if(test===2&&answers.length!==3)return
+ if(!completeG())return
  quizPage=3;redrawQuiz()
 }
 function editQuiz(){if(test===1)answers.pop();quizPage=0;redrawQuiz()}
-function worldLine(rows,live){
- const a=rows.map((r,i)=>{
- const text=r[answers[i]+1].toLowerCase()
- return live? `<button id="pick${i}" aria-label="${slots[i]}: ${text}, change" onclick="act(${i})">${text}</button>`:text
- })
+function worldLine(rows){
+ const a=rows.map((r,i)=>answers[i]==null?['a path','a sound','something','a light','a shelter','a visitor'][i]:'<strong>'+r[answers[i]+1].toLowerCase()+'</strong>')
  return `You follow ${a[0]} and hear ${a[1]}. You watch ${a[2]} drift by. Ahead, ${a[3]} marks the way to ${a[4]}. Waiting for you there is ${a[5]}.`
 }
+const relicPathsG=[
+'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+'M14 10a5 5 0 1 0-1-1L3 19v3h4v-3h3v-3l5-5',
+'M5 3c18 5-13 11 1 18M11 3c22 7-11 11 7 18',
+'M3 21V7m18 14V7M4 10q8-9 16 0v9H4Zm4-2v11m4-13v13m4-11v11',
+'M2 15a10 5 0 1 0 20 0a10 5 0 1 0-20 0Zm5 0q2-2 5 0t5 0M12 3v4',
+'M19 12a7 7 0 1 1-14 0a7 7 0 1 1 14 0ZM12 1v2m0 18v2M1 12h2m18 0h2M5 5l1 1m12 12 1 1',
+'M4 3h16v18H4ZM9 7l-2 4m9-5-2 4m-1 4-2 4',
+'M14 5a3 3 0 1 1-4-3q0 4 4 3ZM3 21l8-10h2l8 10M2 11h20',
+'M4 3h16v18H4Zm5 8h9v3H9a2 2 0 1 1 0-3M12 16v2',
+'M21 12a9 9 0 1 0-18 0a9 9 0 1 0 18 0ZM12 3v18M3 12h18',
+'M2 8q3-3 5 0t5 0t5 0t5 0M2 13q3-3 5 0t5 0t5 0t5 0M2 18q3-3 5 0t5 0t5 0t5 0',
+'M3 21V10a9 9 0 0 1 18 0v11ZM8 21V11a4 4 0 0 1 8 0v10M8 16h8M8 19h8']
 function renderQuiz(){
- const [,intro,...info]=profiles[test],rows=bank[test].map(x=>x.split('|'))
+ const [,,...info]=profiles[test],rows=bank[test].map(x=>x.split('|'))
  const cards=info.slice(0,3).map(x=>x.split('|'))
  const rules=['','Each decision adds one vote to a role. A tie keeps both or all three roles.',
  'Each fragment belongs to the moon, a doorway or water. Two matching fragments give you a leading symbol. Three different themes give you a blend.',
  'Add the six ratings. Scores of 0–20, 21–40 and 41–60 describe increasing sensory detail in this one dream. These are informal ranges.',
- 'Every highlighted word contributes one vote for forest, city or coast. The most frequent setting leads. Ties keep all leading places.',
- 'Each marked square counts once. The bands are 0–14, 15–28 and 29–42. This is a personal record of remembered details. A dream without dialogue leaves that square blank.'][test]
- const finish=label=>`<div class="dcBar"><button class="cta" onclick="finishQuiz()" ${test===2&&answers.length!==3?'disabled':''}>${label} →</button></div>`
+ 'Each choice contributes one vote for forest, city or coast. The most frequent setting leads. Ties keep all leading places.',
+ 'Add the six counts. The ranges are 0–14, 15–28 and 29–42. The same morning can count toward several details.'][test]
+ const finish=label=>`<div class="dcBar"><button class="cta" onclick="finishQuiz()" ${!completeG()?'disabled':''}>${label} →</button></div>`
  let html=''
  if(quizPage!==3){
  if(test===1){
  const n=answers.length,[q,...opts]=rows[n]
- html=`<small>Scene ${n+1} of 6</small><progress value="${n+1}" max="6"></progress><p>${n?bridges[n-1][answers[n-1]]:'You wake in a clearing. Something clicks behind you.'}</p><h2>${q}</h2><div class="paths">${[0,1,2].map(x=>(x+n)%3).map(v=>`<button onclick="act(0,${v})">${opts[v]} <span>→</span></button>`).join('')}</div>${n?'<button class="undo" onclick="act(0,-1)">← Undo last choice</button>':''}`
+ html=`<div class="taleG"><small>CHAPTER 0${n+1} / 06</small><p>${n?bridges[n-1][answers[n-1]]:'You wake in a clearing. A brass handle turns in the trunk of an oak.'}</p><h2>${q}</h2></div><div class="pathsG">${[0,1,2].map(x=>(x+n)%3).map((v,k)=>`<button onclick="act(0,${v})"><span>${"ABC"[k]}</span>${opts[v]} <span>→</span></button>`).join('')}</div>${n?'<button class="undoG" onclick="act(0,-1)">← Undo last choice</button>':''}`
  }else if(test===2){
- html=`<small>Choose three · ${answers.length} of 3</small><h2>What would you keep?</h2><div class="collection">${[0,1,2].map(i=>'<span>'+(fragments[answers[i]]||'0'+(i+1))+'</span>').join('')}</div><div class="dcGrid">${fragments.map((x,i)=>`<button id="pick${i}" onclick="act(${i})" aria-pressed="${answers.includes(i)}" ${answers.length===3&&!answers.includes(i)?'disabled':''}>${x}</button>`).join('')}</div>`+finish('Reveal my symbol')
- }else if(test===3){
- html='<small>Sensory profile</small><h2>How real did it feel?</h2><p>0 · Absent &nbsp; — &nbsp; 10 · As clear as waking life</p>'+senses.map((x,i)=>`<label class="sense">${x}<input type="range" min="0" max="10" value="${answers[i]}" oninput="answers[${i}]=+this.value;this.nextElementSibling.value=this.value"><output>${answers[i]}</output></label>`).join('')+finish('Read my profile')
- }else if(test===4){
- html='<small>Write your dream</small><h2>Somewhere after midnight…</h2><div class="verse">'+worldLine(rows,true)+'</div><button class="undo" onclick="answers=answers.map(v=>(v+1+Math.floor(Math.random()*2))%3);redrawQuiz()">Shuffle the scene</button>'+finish('Discover my world')
+ html=`<div class="trayG">${[0,1,2].map(i=>'<span>'+(fragments[answers[i]]||'0'+(i+1))+'</span>').join('')}</div><div class="tilesG relicG">${fragments.map((x,i)=>`<button id="pick${i}" onclick="act(${i})" aria-pressed="${answers.includes(i)}" ${answers.length===3&&!answers.includes(i)?'disabled':''}><svg class="lineG" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="${relicPathsG[i]}"/></svg>${x}</button>`).join('')}</div>`+finish('Reveal my symbol')
+
  }else{
- html='<small>Seven mornings</small><h2>What stayed with you?</h2><p>Mark every detail you remember. Leave uncertain squares blank.</p><div class="week"><span>Days ago</span>'+[6,5,4,3,2,1,'Now'].map(x=>'<b>'+x+'</b>').join('')+memories.map((x,i)=>'<span>'+x+'</span>'+Array.from({length:7},(_,v)=>`<button id="pick${i}-${v}" aria-label="${x}, ${v===6?'today':6-v+' days ago'}" aria-pressed="${!!(answers[i]&(1<<v))}" onclick="act(${i},${v})">${answers[i]&(1<<v)?'✓':''}</button>`).join('')).join('')+'</div>'+finish('Review my week')
+ const world=test===4, recall=test===5
+ const list=rows.map(([q,...options],i)=>{
+ const opts=world?options:Array.from({length:recall?8:11},(_,v)=>v)
+ return `<div class="promptG" role="group" aria-label="${q}"><div>${test===3?'<strong>'+senses[i]+'</strong> ':''}${q}</div><div class="optionsG">${opts.map((label,v)=>`<button id="pick${i}-${v}" onclick="act(${i},${v})" aria-pressed="${answers[i]===v}" aria-label="${world?label:label+(recall?' days':' out of 10')}">${label}</button>`).join('')}</div></div>`
+ }).join('')
+ html=(world?'<div class="storyG" aria-live="polite">'+worldLine(rows)+'</div>':recall?'<h2>On how many days?</h2><p>Choose 0 if you can’t recall any.</p>':'<div class="keyG"><span>0 · Absent</span><span>10 · Lifelike</span></div>')+list+finish(world?'Read my story':recall?'Review my week':'See my sensory profile')
  }
  }else{
  const scale=test===3||test===5
- const values=test===5?answers.map(v=>v.toString(2).split('1').length-1):test===2?answers.map(i=>motif[i]):answers
+ const values=test===2?answers.map(i=>motif[i]):answers
  const total=values.reduce((a,b)=>a+b,0),max=test===5?7:10
  const votes=cards.map((_,i)=>values.filter(v=>v===i).length)
  const leads=scale?[cards[total<=2*max?0:total<=4*max?1:2]]:cards.filter((_,i)=>votes[i]===Math.max(...votes))
  const review=scale?(test===3?senses:memories).map((x,i)=>[x,values[i],max]):cards.map(([x],i)=>[x,votes[i],values.length])
- const summary=test===4?worldLine(rows,false):test===2?answers.map(i=>fragments[i]+' → '+cards[motif[i]][0]).join(' · '):test===1?rows.map((r,i)=>r[1+answers[i]]).join(' → '):test===5?'You marked at least one detail on '+Array.from({length:7},(_,i)=>answers.some(v=>v&(1<<i))).filter(Boolean).length+' of 7 days.':'Your clearest senses: '+(total?senses.filter((x,i)=>values[i]===Math.max(...values)).join(', '):'none rated yet')+'.'
- html=`<div class="dcReading"><small>${scale?total+' / '+6*max:leads.length>1?'Your blend':'Your match'}</small><h2>${leads.map(x=>x[0]).join(' + ')}</h2><blockquote>${summary}</blockquote>${leads.map(([x,y,id])=>'<p>'+y+'</p><a class="more" href="#d'+id+'">Explore '+data[id][0]+' →</a>').join('')}<h3>${test===5?'Days remembered':'Your breakdown'}</h3>${review.map(([x,n,m])=>'<div class="vote">'+x+'<meter min="0" max="'+m+'" value="'+n+'"></meter>'+n+' / '+m+'</div>').join('')}<div class="dcBar"><button onclick="editQuiz()">← Edit answers</button><button class="cta" onclick="answer()">Try again</button></div></div>`
+ const summary=test===4?worldLine(rows):test===2?answers.map(i=>fragments[i]+' → '+cards[motif[i]][0]).join(' · '):test===1?rows.map((r,i)=>r[1+answers[i]]).join(' → '):test===5?(total?'Most often remembered: '+memories.filter((_,i)=>values[i]===Math.max(...values)).join(', ')+'.':'You reported no remembered details this week.'):'Your clearest senses: '+(total?senses.filter((x,i)=>values[i]===Math.max(...values)).join(', '):'none stood out')+'.'
+ html=`<div class="dcReading"><small>${scale?total+' / '+6*max:leads.length>1?'Your blend':'Your match'}</small><h2>${leads.map(x=>x[0]).join(' + ')}</h2><blockquote>${summary}</blockquote>${leads.map(([x,y,id])=>'<p>'+y+'</p><a class="more" href="#d'+id+'">Explore '+data[id][0]+' →</a>').join('')}<h3>${test===5?'Days per detail':'Your breakdown'}</h3>${review.map(([x,n,m])=>'<div class="vote">'+x+'<meter min="0" max="'+m+'" value="'+n+'"></meter>'+n+' / '+m+'</div>').join('')}<div class="dcBar"><button onclick="editQuiz()">← Edit answers</button><button class="cta" onclick="answer()">Try again</button></div></div>`
  }
  const [q,a]=info[3].split('|'), next=test===5?3:test===3?5:test===4?1:test+1
  document.title=tests[test]+' · Dream Traces'
- $('testBody').innerHTML=`<section class="decoder miniQuiz"><a class="more" href="#tests">← Dream tests</a><h1>${tests[test]}</h1><div class="dcIntro">${quizPage===3?'Here’s how your choices fit together.':intro}</div><div class="dcWork" tabindex="-1">${html}</div>
+ $('testBody').innerHTML=`<section class="decoder"><div class="dcWork playG game${test}G" tabindex="-1">${html}</div>
  <div class="dcText"><section><h2>${['','One scene, three instincts','Three symbols in one scene','A beach you can feel','Mixing landscapes','What counts as a memory?'][test]}</h2><p>${info[4]}</p></section>
  <section><h2>Possible results</h2><p>${rules}</p>${cards.map(([x,y,id])=>`<details><summary>${x}</summary><p>${y}</p><a class="more" href="#d${id}">${data[id][0]} in dreams →</a></details>`).join('')}</section>
  <section><h2>Try this in your journal</h2><p>${info[5]}</p></section><section><h2>${q}</h2><p>${a}</p></section>
@@ -608,7 +612,7 @@ const siteNotes={
  ['Corrections and questions','If a passage is unclear, a source is missing or a link no longer works, send the page title, link and the line you would like us to check. You can leave out personal details about your dream.']
  ]],
  privacy:['Privacy Policy','Privacy Policy','You can browse dreamtraces.com and use the six dream tests without creating a Dream Traces account. This notice explains what happens when you read a page, take a test or contact us.',[
- ['Your test answers','The tests work in your browser. When you choose a symbol, move a slider or mark a day in the memory grid, the page holds those choices in memory to calculate and display your result. The test code does not submit the answers to a results database, send them to an AI service or store them in local storage.','Starting over or reloading the test clears its active answers. We cannot retrieve a past score for you. The seven-day grid is a single exercise, so it will not automatically fill in tomorrow.'],
+ ['Your test answers','The tests work in your browser. When you choose a symbol, rate a sense or choose a weekly count, the page holds those choices in memory to calculate and display your result. The test code does not submit the answers to a results database, send them to an AI service or store them in local storage.','Starting over or reloading the test clears its active answers. We cannot retrieve a past score for you. The weekly recall test is a single exercise, so it will not automatically fill in tomorrow.'],
  ['What can remain on your device','Your browser may keep visited addresses, cached images and other history. A link to a particular symbol or scene can reveal what you were reading. Check the address before sharing a link, especially on a shared device. You can remove browsing history and cached data in your browser settings.'],
  ['Technical information','To deliver a page, the hosting service receives connection information such as your IP address, the requested resource, the time of the request and browser information. Technical logs may help deliver content, investigate errors and protect the site against misuse. The hosting provider’s settings determine how long its logs remain available.'],
  ['Cookies and other services','The dream tests do not need cookies to calculate results. The hosting platform may use cookies for security or access controls. You can block or clear cookies in your browser, although this may affect access to some services.','If you follow a link to a research paper, photo source or other website, that site handles your visit under its own privacy policy.'],
@@ -630,7 +634,7 @@ const siteNotes={
  ]],
  disclaimer:['Disclaimer','Disclaimer','Dream Traces offers ideas for personal reflection and entertainment. A reading is an invitation to consider a question. You decide whether it fits your experience.',[
  ['A dream is not evidence','A dream about an ex does not establish how that person feels today. A dream about losing money cannot tell you what will happen to your finances. An image of pregnancy, illness or death cannot confirm a medical condition or predict an event.','If an interpretation raises a concern, look for information outside the dream before acting on it. A conversation, a reliable record or advice from a qualified professional may be more useful.'],
- ['What a test score means','Our scores summarize the choices you make in an exercise. For example, a silent dream can score lower on the vividness scale even if the view was unforgettable. A blank square on the memory grid may mean there was no dialogue to remember.','The scores are not clinical assessments, population rankings or measures of mental health, intelligence or sleep quality. A personality result describes choices within a short fictional story.'],
+ ['What a test score means','Our scores summarize the choices you make in an exercise. For example, a silent dream can score lower on the vividness scale even if the view was unforgettable. A zero for spoken words may mean there was no dialogue to remember.','The scores are not clinical assessments, population rankings or measures of mental health, intelligence or sleep quality. A personality result describes choices within a short fictional story.'],
  ['Health and well-being','Dream Traces does not provide medical or mental health advice, diagnosis or treatment. If recurring nightmares or distress are affecting your sleep or daily life, consider speaking with a qualified healthcare professional. You can stop an exercise at any time.'],
  ['Cultural and spiritual readings','A symbol may have different associations across families, communities and traditions. Our articles introduce perspectives for readers to explore. They do not issue religious rulings or claim that a particular dream carries a divine message.'],
  ['Examples and sources','Illustrative dream notes are written examples. Sources are included for context and further reading. A study about sleep or memory cannot tell us what a specific image means to you. You can read more about <a href="#guide">how we interpret dreams</a>.']
@@ -680,14 +684,14 @@ function setupMenus(){
  sync()
 }
 
-function decodeLayoutG(){
+function decodeLayoutG(active){
  const symbols=ids=>ids.map(i=>'<a href="#d'+i+'">'+painting(i)+labelG(i)+'</a>').join('')
  const print=i=>'<i aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*50+'%"></i>'
  return `<div id="studyG">
  <div class="quickStudy">${symbols([0,1,2,3,4])}</div>
- <div class="otherStudy"><h2>More dream tests</h2><div>${tests.slice(1).map((t,k)=>'<a href="#test'+(k+1)+'">'+print(k+1)+'<span>'+['Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall'][k]+'<small>'+['6 scenes','Pick 3 symbols','6 sliders','Build a story','7 days'][k]+' →</small></span></a>').join('')}</div></div>
- <div class="workStudy"><div class="crumb"><a href="#">Home</a> / <a href="#tests">Dream tests</a> / Inside Your Dream</div>
- <div class="leadStudy">${print(0)}<div><small>3 STEPS &nbsp; · &nbsp; ABOUT 1 MIN</small><h1>Inside Your Dream</h1><p>A feeling and one image are enough to begin.</p></div></div>
+ <div class="otherStudy"><h2>More dream tests</h2><div>${tests.map((t,k)=>k===active?'':'<a href="#test'+k+'">'+print(k)+'<span>'+t+'<small>'+hintsG[k]+' →</small></span></a>').join('')}</div></div>
+ <div class="workStudy"><div class="crumb"><a href="#">Home</a> / <a href="#tests">Dream tests</a> / ${tests[active]}</div>
+ <div class="leadStudy">${print(active)}<div><small>${hintsG[active].toUpperCase()} &nbsp; · &nbsp; ABOUT 1 MIN</small><h1>${tests[active]}</h1><p>${leadsG[active]}</p></div></div>
  <div id="testBody"></div></div>
  <div class="linksStudy"><h2>Related dream symbols</h2><div>${symbols([6,12,18,9,10,13,5,29])}</div><a href="#dictionary">All 48 symbols →</a><h2>Recommended guides</h2>${[0,1,2].map(i=>'<a class="readStudy" href="#guide'+i+'">'+notes[i][0]+' →</a>').join('')}</div></div>`
 }

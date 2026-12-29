@@ -51,7 +51,7 @@ const glyphsG=[
 ]
 const labelG=i=>i===1?'Teeth':titleFor(i)
 const painting=i=>'<svg class="lineG" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphsG[i]+'"/></svg>'
-const descriptionsG=['Start with a feeling and piece together last night’s dream.','Follow six scenes to find your dream role.','Choose three clues to reveal your symbol.','Rate six details, from color to touch.','Build a dream landscape in six choices.','Track the details you recall over a week.']
+const descriptionsG=['Start with a feeling and piece together last night’s dream.','Follow six scenes to find your dream role.','Choose three clues to reveal your symbol.','Rate six details, from color to touch.','Build a dream landscape in six choices.','Count the details you remember from the last seven days.']
 const guideIntros=[
 'Start with the action you remember best. A worked example shows how to connect a familiar image with the choice you made in the dream.',
 'Capture a fading dream in three short lines. A place, an action and a feeling are enough to start a journal you can return to.',
@@ -107,7 +107,7 @@ openIndex=function(){
  document.title='Dream dictionary · Dream Traces'
  main.innerHTML=`<div class="atlasG">
  <div class="quizShelfG"><div class="quizCaptionG"><strong>Dream tests</strong><div><button type="button" aria-label="Previous tests" aria-controls="quizRowG" disabled>←</button><button type="button" aria-label="More tests" aria-controls="quizRowG">→</button></div></div>
- <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Inside Your Dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
+ <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Inside Your Dream','Dream roles','Hidden symbol','Dream senses','Dreamscape','Morning after'][i]}<small>${['3 steps','6 scenes','Pick 3','6 ratings','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
  <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
  <h1>Dream dictionary</h1>
  <p>Browse 48 dream symbols.</p>
