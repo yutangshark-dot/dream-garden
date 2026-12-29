@@ -445,6 +445,7 @@ drawDream(0,true)
 }
 function dreamNext(){if(!picked.length||dreamStep===1&&picked.some(i=>events[i]==null)||dreamStep===2&&emotionIndex<0)return;drawDream(dreamStep+1)}
 function drawDream(step,stay=false){
+const switchingG=!stay && !!document.querySelector('#studyG .dcWork')
 dreamStep=step
 document.title='Decode my dream · Dream Traces'
 const valid=[picked.length>0,picked.every(i=>events[i]!=null),emotionIndex>=0][step]
@@ -462,6 +463,11 @@ const focus=stay?document.activeElement?.getAttribute('onclick'):null
 $('testBody').innerHTML=`<section class="decoder"><div class="dcWork ${step===3?'finished':''}">${step===3?'':`<div class="meterG"><progress value="${step+1}" max="3" aria-label="Step"></progress>${step+1} / 3</div>`}${html}
 ${step===3?'':`<div class="dcBar">${step===0?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:`<button onclick="drawDream(${step-1})">← Back</button>`}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Continue','Continue','See my reading'][step]} →</button></div>`}
 </div>${decodeNotesG(step)}</section>`
+if(switchingG){
+ const panel=document.querySelector('#studyG .dcWork')
+ const top=panel.getBoundingClientRect().top
+ if(top<0||top>innerHeight*.55)panel.scrollIntoView({block:'start',behavior:'instant'})
+}
 if(focus)Array.from(main.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===focus)?.focus({preventScroll:true})
 }
 function dreamReading(){
