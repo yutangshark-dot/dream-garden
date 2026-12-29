@@ -449,15 +449,18 @@ dreamStep=step
 document.title='Decode my dream · Dream Traces'
 const valid=[picked.length>0,picked.every(i=>events[i]!=null),emotionIndex>=0][step]
 let html=''
-if(step===0)html=`<h2>What was in your dream?</h2><p>Pick one or two symbols from any category.</p>
-<div class="dreamGroups" role="group" aria-label="Symbol categories">${dreamGroups.map(([name],i)=>`<button aria-pressed="${dreamGroup===i}" onclick="dreamGroup=${i};drawDream(0,true)">${name}</button>`).join('')}</div>
-<div class="dcGrid">${dreamGroups[dreamGroup][1].map(i=>`<button aria-pressed="${picked.includes(i)}" ${picked.length===2&&!picked.includes(i)?'disabled':''} onclick="dreamPick(${i})">${titleFor(i)}</button>`).join('')}</div>`
-if(step===1)html=`<h2>What happened?</h2><p>Choose the closest scene for each symbol. It’s fine to leave the action unknown.</p>${picked.map(i=>`<div class="dcEvent"><div><h3>${titleFor(i)}</h3>${[...scenes[i],'I don’t remember what happened'].map((s,j)=>`<button aria-pressed="${events[i]===j}" onclick="events[${i}]=${j};drawDream(1,true)">${s}</button>`).join('')}</div></div>`).join('')}`
-if(step===2)html=`<h2>Which feeling stayed with you?</h2><p>Choose the strongest feeling, even if it surprised you.</p><div class="dcFeel">${[...mood,'Unsure'].map((m,j)=>`<button aria-pressed="${j===emotionIndex}" onclick="emotionIndex=${j};drawDream(2,true)">${m}</button>`).join('')}</div>`
+
+if(step===0){
+ const open=stay?Array.from(document.querySelectorAll('.foldG[open]'),el=>+el.dataset.group):[dreamGroup]
+ html=`<h2>What was in your dream?</h2><p>Pick one or two symbols from any category.</p>
+ ${dreamGroups.map(([name,ids],k)=>`<details class="foldG" data-group="${k}" ${open.includes(k)?'open':''}><summary>${name}<small>${ids.length}</small></summary><div class="tilesG">${ids.map(i=>`<button aria-pressed="${picked.includes(i)}" ${picked.length===2&&!picked.includes(i)?'disabled':''} onclick="dreamGroup=${k};dreamPick(${i})">${painting(i)}${titleFor(i)}</button>`).join('')}</div></details>`).join('')}`
+}
+if(step===1)html=`<h2>What happened?</h2><p>Pick one scene for each symbol. It’s fine to leave it unknown.</p>${picked.map(i=>`<div class="sceneG"><h3>${painting(i)}${titleFor(i)}</h3>${[...scenes[i],'I don’t remember what happened'].map((s,j)=>`<button aria-pressed="${events[i]===j}" onclick="events[${i}]=${j};drawDream(1,true)">${s}</button>`).join('')}</div>`).join('')}`
+if(step===2)html=`<h2>Which feeling stayed with you?</h2><p>Choose the feeling you remember most clearly.</p><div class="facesG">${[...mood,'Unsure'].map((m,j)=>`<button aria-pressed="${j===emotionIndex}" onclick="emotionIndex=${j};drawDream(2,true)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="${['M7 8l3-2m4 0 3 2M9 10v1m6-1v1M9 17q3-5 6 0','M6 10q2 2 4 0m4 0q2 2 4 0M10 15q2 2 4 0','M7 8l3-1m4 2h3M9 11v1m6-1v1m-5 4 4-1','M6 10q2-4 4 0m4 0q2-4 4 0M7 14h10q-5 8-10 0','M7 10l3-2m4 0 3 2M9 12h.1m6 0h.1M9 17q3-3 6 0','M8 9v1m8-1v1M10 16a2 3 0 1 0 4 0a2 3 0 1 0-4 0','M6 9q2 3 4 0m4 0q2 3 4 0M8 14q4 5 8 0','M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.1'][j]}"/></svg>${m}</button>`).join('')}</div>`
 if(step===3)html=dreamReading()
 const focus=stay?document.activeElement?.getAttribute('onclick'):null
-$('testBody').innerHTML=`<section class="decoder"><div class="dcWork ${step===3?'finished':''}">${dreamTrail(step)}${html}
-${step===3?'':`<div class="dcBar">${step===0?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:`<button onclick="drawDream(${step-1})">← Back</button>`}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Choose scenes','Choose feeling','See my reading'][step]} →</button></div>`}
+$('testBody').innerHTML=`<section class="decoder"><div class="dcWork ${step===3?'finished':''}">${step===3?'':`<div class="meterG"><progress value="${step+1}" max="3" aria-label="Step"></progress>${step+1} / 3</div>`}${html}
+${step===3?'':`<div class="dcBar">${step===0?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:`<button onclick="drawDream(${step-1})">← Back</button>`}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Continue','Continue','See my reading'][step]} →</button></div>`}
 </div>${decodeNotesG(step)}</section>`
 if(focus)Array.from(main.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===focus)?.focus({preventScroll:true})
 }
@@ -466,7 +469,7 @@ let [i,j]=picked,m=[...mood,'Unsure'][emotionIndex],pair=j!==undefined
 let a=events[i],b=events[j]
 const link=n=>'#d'+n+(events[n]===3?'':'-'+(emotionIndex===7?'s':emotionIndex)+'-'+events[n])
 const clue=emotionIndex===7?'Leave the feeling open. Try recalling a sound or a movement before naming an emotion.':moodClues[emotionIndex]
-const lines=picked.map(n=>`<div class="dcLine"><div><small>${titleFor(n)}${events[n]===3?'':' · '+sceneThemes[n][events[n]]}</small><h3>${events[n]===3?'What stood out':scenes[n][events[n]]}</h3><p>${events[n]===3?data[n][2]:sceneNotes[n][events[n]]}</p>${events[n]===3?'':'<p>'+data[n][2]+'</p>'}${n!==i&&events[n]!==3?'<p>'+data[n][4][events[n]]+'</p>':''}<a class="more" href="${link(n)}">Explore ${titleFor(n).toLowerCase()} →</a></div></div>`).join('')
+const lines=picked.map(n=>`<div class="dcLine">${painting(n)}<div><small>${titleFor(n)}${events[n]===3?'':' · '+sceneThemes[n][events[n]]}</small><h3>${events[n]===3?'What stood out':scenes[n][events[n]]}</h3><p>${events[n]===3?data[n][2]:sceneNotes[n][events[n]]}</p>${events[n]===3?'':'<p>'+data[n][2]+'</p>'}${n!==i&&events[n]!==3?'<p>'+data[n][4][events[n]]+'</p>':''}<a class="more" href="${link(n)}">Explore ${titleFor(n).toLowerCase()} →</a></div></div>`).join('')
 const prompt=a===3?'':data[i][4][a]
 const theme=(n,k)=>k===3?'memory':sceneThemes[n][k]
 let joint=''
