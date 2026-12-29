@@ -110,9 +110,9 @@ openIndex=function(){
  <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Decode dream','Personality','Symbol quiz','Vividness','Dream world','Dream recall'][i]}<small>${['3 steps','6 scenes','Pick 3','6 sliders','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
  <div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
  <h1>Dream dictionary</h1>
- <p>Choose from 48 symbols to explore what you saw in your dream.</p>
- <div id="allG">${directoryGroups.map(([,name,desc,ids])=>`<section><h2>${name}</h2>
- <p>${desc}</p><div class="groupGridG size${ids.length}">${[...ids].sort((a,b)=>titleFor(a).localeCompare(titleFor(b))).map(i=>`<a href="#d${i}">${painting(i)}<span>${titleFor(i)}</span></a>`).join('')}</div></section>`).join('')}</div>
+ <p>Browse 48 dream symbols.</p>
+ <div id="allG">${directoryGroups.map(([,name,,ids])=>`<section><h2>${name}</h2>
+ <div class="groupGridG size${ids.length}">${[...ids].sort((a,b)=>titleFor(a).localeCompare(titleFor(b))).map(i=>`<a href="#d${i}">${painting(i)}<span>${titleFor(i)}</span></a>`).join('')}</div></section>`).join('')}</div>
  <div class="aboutIndexG">
  <h2>How to use this dream dictionary</h2>
  <p>Start with the detail you can still picture. The 48 symbols here are grouped by theme, with names in alphabetical order within each group. Open one to read about different ways it can appear in a dream.</p>
@@ -134,7 +134,7 @@ function symbolHeadG(i){
  const name=titleFor(i),group=directoryGroups.find(g=>g[3].includes(i))
  const ids=[...new Set([...(i?data[i][6]:[36,14,5,2,7,18]),...group[3]])].filter(n=>n!==i).slice(0,6)
  return `<div class="symbolTopG">
- <div class="kinG" role="navigation" aria-label="Related dream symbols">${ids.map(n=>`<a href="#d${n}">${painting(n)}${titleFor(n)}</a>`).join('')}<a href="#dictionary">All 48 →</a></div>
+ <div class="kinG" role="navigation" aria-label="Related dream symbols">${ids.map(n=>`<a href="#d${n}">${painting(n)}<span>${titleFor(n)}</span></a>`).join('')}</div>
  <div class="crumb"><a href="#">Home</a> / <a href="#dictionary">Dream dictionary</a> / ${name}</div>
  <div class="meaningTitleG">${painting(i)}<div><small>Dream meaning</small><h1>${name} in dreams</h1></div></div>
  <p>${i===0?"A snake dream can leave you wondering whether something in your life needs attention. Start with what you remember most clearly, even if it’s just the feeling of sharing a space with something wild.":data[i][2]}</p></div>`
