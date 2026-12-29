@@ -73,6 +73,7 @@ const bridges=[
  ['The last lock opens onto a busy street.','The engraving spells the name of a city.','The owner leads you into a crowded square.'],
  ['Your echo comes back as a wave.','You hear surf beneath the pavement.','Your friends point to a boat at the curb.']]
 function testLinks(active){
+ if(active===0)return decodeLayoutG()
  const order=[0,1,2,4,6,13,36,18,3,11,29,43]
  const shortNames=['Decode my dream','Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall']
  const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 4 6 6-6 6"/></svg>'
@@ -448,16 +449,16 @@ dreamStep=step
 document.title='Decode my dream · Dream Traces'
 const valid=[picked.length>0,picked.every(i=>events[i]!=null),emotionIndex>=0][step]
 let html=''
-if(step===0)html=`<h2>What was in your dream?</h2><p>Choose one or two things you remember. You can pick from different categories.</p>
+if(step===0)html=`<h2>What was in your dream?</h2><p>Pick one or two symbols from any category.</p>
 <div class="dreamGroups" role="group" aria-label="Symbol categories">${dreamGroups.map(([name],i)=>`<button aria-pressed="${dreamGroup===i}" onclick="dreamGroup=${i};drawDream(0,true)">${name}</button>`).join('')}</div>
 <div class="dcGrid">${dreamGroups[dreamGroup][1].map(i=>`<button aria-pressed="${picked.includes(i)}" ${picked.length===2&&!picked.includes(i)?'disabled':''} onclick="dreamPick(${i})">${titleFor(i)}</button>`).join('')}</div>`
 if(step===1)html=`<h2>What happened?</h2><p>Choose the closest scene for each symbol. It’s fine to leave the action unknown.</p>${picked.map(i=>`<div class="dcEvent"><div><h3>${titleFor(i)}</h3>${[...scenes[i],'I don’t remember what happened'].map((s,j)=>`<button aria-pressed="${events[i]===j}" onclick="events[${i}]=${j};drawDream(1,true)">${s}</button>`).join('')}</div></div>`).join('')}`
 if(step===2)html=`<h2>Which feeling stayed with you?</h2><p>Choose the strongest feeling, even if it surprised you.</p><div class="dcFeel">${[...mood,'Unsure'].map((m,j)=>`<button aria-pressed="${j===emotionIndex}" onclick="emotionIndex=${j};drawDream(2,true)">${m}</button>`).join('')}</div>`
 if(step===3)html=dreamReading()
 const focus=stay?document.activeElement?.getAttribute('onclick'):null
-$('testBody').innerHTML=`<section class="decoder"><a class="more" href="#tests">← Dream tests</a><h1>Decode my dream</h1><div class="dcIntro">${step===3?'Here’s one possible reading of your dream. Keep what fits your experience and leave the rest.':'Choose a symbol, a scene and a feeling for a personal reading.'}</div><div class="dcWork ${step===3?'finished':''}">${dreamTrail(step)}${html}
+$('testBody').innerHTML=`<section class="decoder"><div class="dcWork ${step===3?'finished':''}">${dreamTrail(step)}${html}
 ${step===3?'':`<div class="dcBar">${step===0?`<div aria-live="polite">${picked.length?picked.map(i=>`<button aria-label="Remove ${titleFor(i)}" onclick="dreamPick(${i})">${titleFor(i)} ×</button>`).join(''):'0 of 2 selected'}</div>`:`<button onclick="drawDream(${step-1})">← Back</button>`}<button class="cta" ${valid?'':'disabled'} onclick="dreamNext()">${['Choose scenes','Choose feeling','See my reading'][step]} →</button></div>`}
-</div>${readingRoom(step)}</section>`
+</div>${decodeNotesG(step)}</section>`
 if(focus)Array.from(main.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===focus)?.focus({preventScroll:true})
 }
 function dreamReading(){
@@ -667,4 +668,20 @@ function setupMenus(){
  window.addEventListener('hashchange',sync)
  matchMedia('(max-width:940px)').addEventListener('change',sync)
  sync()
+}
+
+function decodeLayoutG(){
+ const symbols=ids=>ids.map(i=>'<a href="#d'+i+'">'+painting(i)+labelG(i)+'</a>').join('')
+ const print=i=>'<i aria-hidden="true" style="background-position:'+i%2*100+'% '+Math.floor(i/2)*50+'%"></i>'
+ return `<div id="studyG">
+ <div class="quickStudy">${symbols([0,1,2,3,4])}</div>
+ <div class="otherStudy"><h2>More dream tests</h2><div>${tests.slice(1).map((t,k)=>'<a href="#test'+(k+1)+'">'+print(k+1)+'<span>'+['Dream personality','Symbol quiz','Dream vividness','Dream world','Dream recall'][k]+'<small>'+['6 scenes','Pick 3 symbols','6 sliders','Build a story','7 days'][k]+' →</small></span></a>').join('')}</div></div>
+ <div class="workStudy"><div class="crumb"><a href="#">Home</a> / <a href="#tests">Dream tests</a> / Decode my dream</div>
+ <div class="leadStudy">${print(0)}<div><small>3 STEPS &nbsp; · &nbsp; ABOUT 1 MIN</small><h1>Decode my dream</h1><p>Turn a few details from last night into a personal reading.</p></div></div>
+ <div id="testBody"></div></div>
+ <div class="linksStudy"><h2>Related dream symbols</h2><div>${symbols([6,12,18,9,10,13,5,29])}</div><a href="#dictionary">All 48 symbols →</a><h2>Recommended guides</h2>${[0,1,2].map(i=>'<a class="readStudy" href="#guide'+i+'">'+notes[i][0]+' →</a>').join('')}</div></div>`
+}
+function decodeNotesG(step){
+ const body=readingRoom(step).split('<section><h2>Keep exploring')[0]
+ return '<div class="howStudy"><h2>How it works</h2><div><p><b>01 · Symbol</b>Start with the image you’d mention first over breakfast.</p><p><b>02 · Scene</b>Choose the closest action or leave it unknown.</p><p><b>03 · Feeling</b>Pick the mood that lingered after you woke up.</p></div></div>'+body.replace('Three clues to look for','A closer look at your dream').replace('Try these short examples. Each starts with a dream fragment and shows how one detail can change its meaning.','Your choices bring together short, prewritten reflections. See how a single detail can change a reading in these examples.')+'</div>'
 }
