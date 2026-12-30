@@ -366,8 +366,8 @@ function snakePage(h){
  <h2>Questions about snake dreams</h2>
  ${snakeFAQ.filter((_,i)=>[0,1,4,5].includes(i)).map(([q,a])=>`<h3>${q}</h3><p>${a}</p>`).join('')}
  <div class="essayLinksG"><h2>Keep exploring</h2>
- <a href="#guide2">Compare two recurring dreams →</a>
- <a href="#guide1">Start a dream journal →</a>
+ <a href="#guides/types-of-dreams">Explore types of dreams →</a>
+ <a href="#guides/dream-journal">Start a dream journal →</a>
  <a href="#dictionary">Browse all 48 dream symbols →</a></div>
  </div></article>`
  scrollTo(0,0)
@@ -572,9 +572,9 @@ ${dcCases.map(([name,story,a,b,id],k)=>`<details ${k===0?'open':''}><summary>${n
 <section><h2>A one-minute dream journal</h2><p>Write three lines in your own notes while the details are fresh. Keep the first two lines close to what happened. Save your interpretation for the last one.</p>
 <ol><li><b>The scene.</b> I was sitting on the last train home.</li><li><b>The turning point.</b> The doors opened at a station I didn’t recognize, and I felt relieved.</li><li><b>My association.</b> Yesterday I wished I could take a different route for a while.</li></ol>
 <p>Read the three lines together. Does “missing my stop” still sound like the right title? In this example, “a welcome detour” might capture the feeling better.</p>
-<a class="more" href="#guide1">How to record a dream before it fades →</a></section>
+<a class="more" href="#guides/dream-journal">How to record a dream before it fades →</a></section>
 <section><h2>Questions about this test</h2>${dcQuestions.map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
-<section><h2>Keep exploring</h2><div class="dcMore"><a href="#dictionary">Browse all 48 dream symbols →</a><a href="#guide2">Compare recurring dreams →</a><a href="#test3">Test how vivid your dreams are →</a><a href="#test5">Explore your dream recall →</a></div></section>
+<section><h2>Keep exploring</h2><div class="dcMore"><a href="#dictionary">Browse all 48 dream symbols →</a><a href="#guides/types-of-dreams">Explore types of dreams →</a><a href="#test3">Test how vivid your dreams are →</a><a href="#test5">Explore your dream recall →</a></div></section>
 </div>`
 }
 
@@ -650,7 +650,7 @@ const siteNotes={
  ['Why the details matter','Imagine two people dreaming of the same locked door. One is outside, trying to get home. The other is inside, relieved that the lock works. The first person might be thinking about belonging. The second might be thinking about privacy.','That difference is why our readings ask what happened, what you did and how you felt. Sometimes the simplest explanation fits best. You might have spent yesterday looking for your keys.'],
  ['What happens when you take a test','Our six tests explore different parts of the experience. You can put two symbols together, follow a short story, choose images, rate sensory details, build a dream landscape or look back over a week of memories.','In <a href="#test0">Inside Your Dream</a>, your choices select written passages about scenes and feelings. The other tests use recorded choices, counts or simple scores. You can change an answer and see what changes in the result. No live AI service reads your answers.'],
  ['How we put a guide together','Our <a href="#guides">guides</a> use short examples to make a question easier to try for yourself. A passage labeled “Example dream note” is an illustrative scene created for the article. It is not a submission from a reader.','We use AI tools to help draft and organize material and create illustrations. We distinguish personal interpretations from research findings and describe religious or historical readings in their own context. A reference about dream recall does not establish a universal meaning for a symbol.'],
- ['A place for your own reading','You are welcome to leave a detail unexplained. If you want to return to it, try the <a href="#guide1">three-line journal exercise</a> in a notebook you control. Dream Traces does not maintain a personal dream archive.'],
+ ['A place for your own reading','You are welcome to leave a detail unexplained. If you want to return to it, try the <a href="#guides/dream-journal">three-line journal exercise</a> in a notebook you control. Dream Traces does not maintain a personal dream archive.'],
  ['Corrections and questions','If a passage is unclear, a source is missing or a link no longer works, send the page title, link and the line you would like us to check. You can leave out personal details about your dream.']
  ]],
  privacy:['Privacy Policy','Privacy Policy','You can browse dreamtraces.com and use the six dream tests without creating a Dream Traces account. This notice explains what happens when you read a page, take a test or contact us.',[
@@ -735,7 +735,7 @@ function decodeLayoutG(active){
  <div class="workStudy"><div class="crumb"><a href="#">Home</a> / <a href="#tests">Dream tests</a> / ${tests[active]}</div>
  <div class="leadStudy">${print(active)}<div><small>${hintsG[active].toUpperCase()} &nbsp; · &nbsp; ABOUT 1 MIN</small><h1>${tests[active]}</h1><p>${leadsG[active]}</p></div></div>
  <div id="testBody"></div></div>
- <div class="linksStudy"><h2>Related dream symbols</h2><div>${symbols([6,12,18,9,10,13,5,29])}</div><a href="#dictionary">All 48 symbols →</a><h2>Recommended guides</h2>${[0,1,2].map(i=>'<a class="readStudy" href="#guide'+i+'">'+notes[i][0]+' →</a>').join('')}</div></div>`
+ <div class="linksStudy"><h2>Related dream symbols</h2><div>${symbols([6,12,18,9,10,13,5,29])}</div><a href="#dictionary">All 48 symbols →</a><h2>Recommended guides</h2>${[14,12,8].map(i=>'<a class="readStudy" href="'+journalUrlG(i)+'">'+journalG[i][0]+' →</a>').join('')}</div></div>`
 }
 function decodeNotesG(step){
  const body=readingRoom(step).split('<section><h2>Keep exploring')[0]
