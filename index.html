@@ -14,7 +14,7 @@ main>section:not(.wrap),.panel{margin:42px 0}.tiles{display:grid;grid-template-c
 @media(max-width:950px){main>.grid{grid-template-columns:repeat(4,1fr)}.tiles:not(.notes,.moods){grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.tiles{gap:10px}.tiles a{padding:16px}.tiles h3{font-size:20px}.notes,.moods{grid-template-columns:1fr}.panel{padding:21px 16px}.choices a{width:100%}main>section:not(.wrap),.panel{margin:29px 0}.card{font-size:16px}main>.grid{gap:14px 8px}.tiles p{font-size:13px}header{gap:6px;flex-wrap:wrap}nav{order:3;width:100%;margin-top:6px}}
 @media(max-width:365px){header b{font-size:19px;gap:4px}header .cta{padding:9px;font-size:12px}.card{font-size:14px}.tiles a{padding:12px}}
-</style><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="garden.css?v=info2">
+</style><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="garden.css?v=editorial3">
 <header class="mast"><a href="#"><b><svg width="32" height="32" viewBox="0 0 32 32" fill="#386b56"><path d="M17 2A14 14 0 1 0 30 19 12 12 0 0 1 17 2"/><path d="M24 1Q24 9 31 9Q24 10 24 17Q23 10 16 9Q23 9 24 1" fill="#dd944c"/></svg>Check My Dreams</b></a>
 <button id="menuToggle" aria-expanded="false" aria-controls="primary">Menu <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h17M2 10h17M2 15h17"/></svg></button>
 <nav id="primary" aria-label="Main"><a href="#dictionary">Dream Symbols</a>
@@ -47,7 +47,7 @@ const faq=[
 ['How are my readings created?','Your choices select prewritten prompts in this browser. You can explore without an account or typing a private dream.']]
 const hero=`<div class="hero"><div><a class="intro" href="#dictionary"><small>Dream meanings &amp; quizzes</small><h1>What did you<br><em>dream about?</em></h1><p>Look up what your dream might mean. Choose what happened and how you felt for a more personal reading.</p><span class="cta">Browse dream dictionary →</span></a>
 <div class="quick-tests" role="group" aria-label="Dream tests">${['Inside Your Dream','Dream roles','Hidden symbol','Dream senses','Dreamscape','Morning after'].map((label,i)=>`<a href="#test${i}">${label}</a>`).join('')}</div></div></div>`
-</script><script src="features.js?v=info2"></script><script>
+</script><script src="features.js?v=editorial3"></script><script>
 const main=document.querySelector('main'),all=data.map((_,i)=>i),art=i=>i>=12?`<div class="art more-art" style="--pos:${.32+i%6*19.87}% ${.32+Math.floor((i-12)/6)*19.87}%"></div>`:`<div class="art" style="--pos:${[.4,33.45,66.55,99.6][i%4]}% ${[.72,47.3,97.5][Math.floor(i/4)]}%"></div>`,cards=(ids,m="")=>'<div class="grid">'+ids.map(i=>'<a class="card" href="#d'+i+m+'">'+art(i)+data[i][0]+'</a>').join('')+'</div>',back='<a class="more" href="#dictionary">← Dream dictionary</a>'
 let mood=['Afraid','Calm','Curious','Joyful','Longing','Surprised','Relieved'],scene=0,feel=0,idx=0
 function options(a,v,f){return '<div class="choices">'+a.map((t,j)=>'<button aria-pressed="'+(j===v)+'" onclick="'+f+'('+j+')">'+t+'</button>').join('')+'</div>'}
@@ -72,4 +72,4 @@ else home()
 if(h==='tests'||h==='quiz') $('tests').scrollIntoView()
 else scrollTo(0,h==='dictionary'?restoreY:0)
 if(h!=='dictionary'&&!/^d[0-9]/.test(h)){restoreY=0;page=shelf=0}}
-</script><script src="garden.js?v=info2"></script><script>setupMenus();onhashchange=route;route()</script></html>
+</script><script src="garden.js?v=editorial3"></script><script>setupMenus();onhashchange=route;route()</script></html>

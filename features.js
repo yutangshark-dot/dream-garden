@@ -648,157 +648,144 @@ const siteNotes={
   "about": [
     "About Us",
     "About Check My Dreams",
-    "You wake up with a few seconds of a dream still intact. Maybe you missed a flight. Maybe you watched the plane leave and felt relieved. Which part would you write down first?",
+    "How can you find your way around a house you’ve never visited? Why does a conversation in a dream feel so familiar, even when you can’t remember a word of it by breakfast?",
     [
       [
-        "Three ways to start",
-        "If you remember an image, browse the 48 entries in <a href=\"#dictionary\">Dream Symbols</a>. Notice which details sound familiar and which ones feel out of place. Your own associations matter, even when they differ from the examples.",
-        "If you remember a feeling, start with <a href=\"#test0\">Inside Your Dream</a>. Choose a mood and one or two images. You can leave the action unknown instead of forcing your memory to fit a scene.",
-        "If you have a question about sleep, explore <a href=\"#guides\">Dream Guides</a>. The five collections cover sleep science, psychology, dream experiences, journaling and cultural traditions."
+        "The questions we built this site around",
+        "Check My Dreams is for people who wake up curious. Some want a name for a strange experience. Others want to see whether a familiar image brings anything to mind. And sometimes it’s simply fun to see where a dream might go if you could choose what happened next.",
+        "Those questions call for different kinds of answers. We’ve given each one a place here, so you can spend a minute trying something out or settle in for a longer read."
       ],
       [
-        "Why the details matter",
-        "Imagine two people dreaming of the same locked door. One is outside, trying to get home. The other is inside, relieved that the lock works. The first person might be thinking about belonging. The second might be thinking about privacy.",
-        "That difference is why our readings ask what happened, what you did and how you felt. Sometimes the simplest explanation fits best. You might have spent yesterday looking for your keys."
+        "When you want a name for an experience",
+        "Perhaps you dreamed that you got out of bed, made coffee and checked your phone. Then you woke up and did it all again. You might find more to explore under “false awakening” than under “coffee.”",
+        "That’s the idea behind <a href=\"#guides\">Dream Guides</a>. The collection brings together questions about sleep, psychological theories, unusual experiences, ways to record dreams and the place of dreams in different traditions."
       ],
       [
-        "How a reading comes together",
-        "We write short passages for different scenes and feelings. Your choices determine which passages appear together. Try changing just the feeling in a reading. The difference can help you put a question into words.",
-        "Our other five tests let you follow a story, pick objects, rate sensory details, build a landscape or look back over a week. A result reflects your choices in that exercise. You can try again without setting up a profile."
+        "When an image keeps coming back",
+        "The <a href=\"#dictionary\">symbol collection</a> gives you 48 familiar images to explore. You might recognize a setting immediately and disagree with every suggested interpretation. That reaction can be useful. What would you have written about the image instead?",
+        "For a more personal starting point, <a href=\"#test0\">Inside Your Dream</a> lets you put a feeling alongside one or two images. You can leave parts of the story unknown."
       ],
       [
-        "How we approach the material",
-        "An observation about sleep, a psychological theory and a cultural tradition answer different questions. We aim to make those differences clear. For example, research about how people remember dreams cannot tell us what a locked door means to you.",
-        "We use AI tools to help organize topics, draft text and create illustrations. Our dream examples are written for illustration. The quizzes use predefined rules in your browser. No live AI service reads your answers."
+        "When you feel like experimenting",
+        "Our six short activities range from a story you steer to a look back at your week. Try building a landscape twice in <a href=\"#test4\">Build Your Dreamscape</a>. Keep the setting and change only the sound. Does a wooden pier feel different when you hear a distant piano instead of breaking waves?",
+        "That small experiment captures what we like about dreams. A detail you barely noticed can change how you remember the whole scene."
       ],
       [
-        "A question to take with you",
-        "Try describing the moment just before you woke up in a single sentence. Then add what you expected to happen next. Sometimes the gap between those two sentences is the part worth keeping. You can keep that note in a journal of your own."
+        "How the words and images get here",
+        "We use AI tools to help plan topics, draft passages and create illustrations. Examples are imagined scenes unless identified otherwise. We aim to distinguish a research question from a historical belief or a suggestion for personal reflection.",
+        "The activities use written passages and scoring rules that run in your browser. A live AI system does not interpret your answers."
       ],
       [
-        "Corrections and questions",
-        "If a passage is unclear, a source is missing or a link no longer works, send the page title, link and the line you would like us to check. You can leave out personal details about your dream."
+        "Help us improve a page",
+        "If a description seems unclear or a source deserves a closer look, send the page link and the sentence you mean. There’s no need to share the dream that brought you here."
       ]
     ]
   ],
   "privacy": [
     "Privacy Policy",
     "Privacy Policy",
-    "You can browse checkmydreams.com and use the six dream tests without creating an account. This notice explains what happens when you read a page, take a test or contact us.",
+    "This notice explains how Check My Dreams handles information when you visit the site, use an activity, share a page or send us a message. You can use the site without signing in.",
     [
       [
-        "Your test answers",
-        "The tests work in your browser. When you choose a symbol, rate a sense or choose a weekly count, the page holds those choices in memory to calculate and display your result. The test code does not submit the answers to a results database, send them to an AI service or store them in local storage.",
-        "For example, <a href=\"#test5\">The Morning After</a> asks how many days you remember each detail. It does not collect a dated diary. Reloading the page or restarting the test resets the active answers. We cannot recover a previous result."
+        "Opening a page",
+        "Your browser requests the files it needs to display the page, including text, images and scripts. The hosting service receives connection information to deliver those files. Which files your browser requests can depend on the pages you open.",
+        "This version runs on GitHub Pages. GitHub records visitor IP addresses for security, including for visitors who are signed out of GitHub. GitHub manages those records under its own policies. See its <a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection\">hosting documentation</a> and <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">privacy statement</a> for details."
       ],
       [
-        "Before you share a link",
-        "A link to a test opens the exercise without your completed result. A link to a symbol can be more specific. Some addresses include codes for the scene or feeling you selected. Someone opening that link may see those details.",
-        "Your browser may keep visited addresses and cached images. On a shared device, review the address before copying it and use your browser settings to clear history if needed. A screenshot can also reveal your selected answers."
+        "Choosing answers and viewing a result",
+        "When you select an image, choose an action or rate a sensation, the activity keeps your selections in the temporary memory of the open page. It uses them to display the next question, select written passages or calculate a score.",
+        "The current test code does not send these answers to a scoring server or an AI provider. It does not write a result history to cookies or local storage. Restarting the exercise or reloading the page resets the active answers. We have no saved test record to look up if you lose a result.",
+        "For example, The Morning After asks for six counts covering the last seven days. Those numbers are used for that attempt. The activity does not create a calendar of your dreams or update itself when you return."
       ],
       [
-        "Hosting and connection data",
-        "This version of Check My Dreams is hosted on GitHub Pages. GitHub logs and stores visitor IP addresses for security, including for visitors who are signed out. Its policies govern how it handles those logs. See <a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection\">GitHub Pages data collection</a> and the <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub General Privacy Statement</a>."
+        "Leaving the page or sharing it",
+        "Your browser may keep browsing history, cached files and open tabs. If you use a shared device, check the browser’s history and session settings. Clearing cookies alone may leave a list of visited pages.",
+        "A link to a test opens the activity without your completed score. Some symbol links, however, include codes that can reopen a particular scene or feeling. To share a more general starting point, copy the <a href=\"#dictionary\">symbol directory</a> address. Review screenshots separately because they may show your choices.",
+        "Links to research, photographs or other resources can take you to a different website. Its operator determines how it processes your visit and whether it uses cookies."
       ],
       [
-        "Cookies and links to other sites",
-        "The test calculations do not require cookies. You can manage cookies and cached files in your browser settings. Clearing cookies alone may leave your browsing history intact.",
-        "When you follow a reference to another website, that site processes your visit under its own privacy policy."
+        "Sending a question or correction",
+        "Selecting an email link opens your email application. If you send a message, we use your address, the contents of the message and any attachments to respond and investigate the issue. Email providers process the correspondence as part of delivery and storage.",
+        "A page title and a short description of the issue are usually enough. Please leave out medical information, private journal entries and identifying details about other people. If a child has shared personal information, a parent or guardian can identify the message by its approximate date and subject without repeating sensitive details."
       ],
       [
-        "When you email us",
-        "An email link opens your email app. You decide whether to send the message. If you do, the recipient and email provider receive your address, message and any attachments. We use this information to respond, investigate errors and follow up. Please omit private journal entries, medical records and details that identify other people."
+        "Keeping and disclosing correspondence",
+        "We keep relevant messages for the time needed to address the request and follow up. A dispute or legal obligation may require us to retain specific records longer. We may share relevant information with service providers helping us handle the request or disclose it where the law requires us to do so."
       ],
       [
-        "How long information is kept",
-        "We keep correspondence while we handle your request and any necessary follow-up. We may retain relevant records longer to resolve a dispute or meet a legal obligation. We may disclose information when legally required to do so."
-      ],
-      [
-        "Your choices and requests",
-        "Depending on where you live, you may have rights to access, correct, delete or obtain a copy of personal information, restrict or object to certain uses, or raise a concern with a privacy authority. To ask about a message you sent, write from the same address if possible and include the approximate date. We may need to verify your request."
-      ],
-      [
-        "Children’s privacy",
-        "Our site is intended for a general audience. If you believe a child has sent personal information to us, please contact us with enough information to locate the message. Please do not forward additional sensitive details."
-      ],
-      [
-        "Changes to this notice",
-        "We will revise this notice when the way we handle personal information changes. The date above identifies the latest revision."
+        "Asking about your information",
+        "Depending on where you live, you may have rights to request access, correction, deletion or a copy of your information, to object to or restrict certain uses, or to raise a concern with a data protection authority.",
+        "Use the contact address below and describe the record you mean. If possible, write from the address you used originally. We may ask for enough information to verify the request before disclosing or changing a record. Please do not attach identity documents in your first message.",
+        "We will update this notice when our handling of information changes. The date above indicates when we last revised it."
       ]
     ]
   ],
   "terms": [
     "Terms of Use",
     "Terms of Use",
-    "These terms describe how you may use checkmydreams.com, including the dream dictionary, tests, guides and illustrations. Please read them before using the site.",
+    "These terms apply to the pages and activities offered by Check My Dreams at checkmydreams.com. Please review them before using the site. If you disagree with them, please discontinue use.",
     [
       [
-        "Scope of these terms",
-        "These terms apply to the public pages and interactive features of Check My Dreams. You do not need an account. If you disagree with these terms, please discontinue use of the site."
+        "The scope of your access",
+        "Check My Dreams provides a collection of written material, visual assets and interactive exercises for personal exploration and entertainment. Access to a page or a result does not transfer ownership of the underlying material or give you authority to act on our behalf.",
+        "You may keep a personal copy of a result and link others to a public page. When discussing a result, make clear which observations are your own. Please avoid implying that Check My Dreams has evaluated you personally or endorsed your conclusions."
       ],
       [
-        "Personal use of test results",
-        "The six exercises use written prompts and simple scoring rules. A result can change when you edit one answer. You can keep a copy for your own reference. If you share a screenshot, check whether it reveals details you would prefer to keep private.",
-        "Please do not present a score as a professional assessment, an official credential or proof of something about another person."
+        "Publishing material elsewhere",
+        "We reserve the rights we hold in the site’s original writing, selection and arrangement of content, graphics and interactive features. Other material, including certain photographs, may be subject to separate ownership and license conditions.",
+        "If you plan to reproduce a guide, translate a collection of entries, republish a set of questions or incorporate our material into another product, obtain permission from the relevant rights holder first. This requirement does not apply where the use is already authorized by law or an applicable license.",
+        "Naming the source does not by itself establish a right to republish. For permission requests, identify the material, the intended audience, where it would appear and any changes you plan to make."
       ],
       [
-        "Sharing and reuse",
-        "You can share a link to an entry or describe your experience in your own words. If you share a link in a group, make clear when an interpretation is your own.",
-        "Unless permitted by applicable law or a relevant license, please obtain permission before republishing articles, distributing our test questions or reproducing the collection on another service. Rights in third-party photographs and linked works remain with their respective owners. A link or credit alone does not grant permission to reuse an image."
+        "Protecting access for other visitors",
+        "Please do not interfere with the site’s operation, bypass access restrictions, collect private information about visitors or use our branding to impersonate us. We may restrict access to address misuse, protect visitors, resolve a security issue or comply with a legal requirement."
       ],
       [
-        "Respectful use",
-        "Do not disrupt the site, interfere with other readers’ access, attempt to obtain private information or present a copy of Check My Dreams as our official service. When contacting us, only send material you have the right to share."
+        "Changes to pages and activities",
+        "We may revise examples, adjust scoring rules, replace images or withdraw features as we update the collection, address errors or respond to rights concerns. An earlier link may stop working, and repeating an exercise after an update may produce a different result.",
+        "We do not promise continuous availability, permanent access to any particular version or recovery of an earlier session. Keep your own copy of anything you need for future reference."
       ],
       [
-        "Feedback and corrections",
-        "To flag an error, give the page title and identify the wording or interaction that needs attention. A correction request does not give us permission to publish your private correspondence as a reader story."
+        "Reliance on the material",
+        "The site is provided as available. To the extent permitted by law, we make no warranty that every page is complete, current, free of errors or suitable for a particular decision. The <a href=\"#disclaimer\">Disclaimer</a> explains how to read the interpretations and scores.",
+        "Where applicable law permits, we exclude liability for indirect or consequential losses arising from use of the site, including losses resulting from commercial reliance on material intended for personal use. We do not control the availability or accuracy of independent websites linked from our pages.",
+        "These terms do not exclude liability for fraud, death or personal injury caused by negligence, or any other liability that applicable law does not allow us to exclude. Mandatory consumer rights remain unaffected."
       ],
       [
-        "External links and availability",
-        "We link to some external resources for further reading or photo credit. We do not control their content or continued availability. We may correct text, update tests or remove a page. Please keep your own copy of any personal notes you wish to retain."
-      ],
-      [
-        "Responsibility and changes",
-        "Use your judgment when applying an interpretation to your life. Nothing in these terms limits rights or remedies that cannot be excluded under applicable law. If we revise these terms, we will post the updated text here with a new revision date."
-      ],
-      [
-        "Permission and copyright requests",
-        "For a reuse request, include the page address, the material you wish to use and where it will appear. If you believe we have used your work incorrectly, identify the work, its original source and the relevant Check My Dreams page."
+        "Raising a concern",
+        "If you believe a page infringes your rights, send the page address, identify the work and explain your connection to it. Please include a way to contact you. Our <a href=\"#privacy\">Privacy Policy</a> explains how we handle correspondence.",
+        "We may update these terms to reflect changes to the service or applicable requirements. Revised terms will appear on this page with a new date."
       ]
     ]
   ],
   "disclaimer": [
     "Disclaimer",
     "Disclaimer",
-    "Check My Dreams offers ideas for personal reflection and entertainment. A reading is an invitation to consider a question. You decide whether it fits your experience.",
+    "Check My Dreams offers general information, creative exercises and prompts for personal reflection. The most useful question to ask about a result is how well it fits what you remember.",
     [
       [
-        "A dream is not evidence",
-        "A dream about an ex does not establish how that person feels today. A dream about losing money cannot tell you what will happen to your finances. An image of pregnancy, illness or death cannot confirm a medical condition or predict an event.",
-        "If an interpretation raises a concern, look for information outside the dream before acting on it. A conversation, a reliable record or advice from a qualified professional may be more useful."
+        "Where a reading comes from",
+        "In <a href=\"#test0\">Inside Your Dream</a>, you choose from a limited set of images, scenes and feelings. Those selections bring together passages written in advance. Details that fall outside the available choices cannot influence the reading, even if they were the most important part of your dream.",
+        "Imagine dreaming about a familiar train ride. A reading might explore change or anticipation. Only you know whether you spent the previous evening checking a timetable. An ordinary memory may explain the scene just as well."
       ],
       [
-        "Reading the numbers",
-        "In <a href=\"#test3\">How Real Are Your Dreams?</a>, six ratings add up to a maximum of 60. A silent dream can have a lower total than one with sound, even if every color was striking.",
-        "In <a href=\"#test5\">The Morning After</a>, six separate counts add up to a maximum of 42. Remembering both a place and a feeling on the same morning adds two points. Seven points could describe one detail across seven days or several details across fewer days.",
-        "These totals summarize what you selected. They do not measure sleep quality, mental health or intelligence. They do not compare you with other readers."
+        "What the numbers count",
+        "The sensory exercise gives equal space to six features of a dream. Two readers could get the same total, one remembering colors and shapes, the other remembering sound and movement. The individual ratings may be more interesting than the sum.",
+        "The weekly recall exercise counts each kind of detail separately. Remembering a place, a feeling and a conversation on Tuesday contributes three points for that one day. A total of seven does not establish that you remembered a dream every morning."
       ],
       [
-        "Stories, symbols and personality labels",
-        "The role you get in <a href=\"#test1\">Who Are You in Dreams?</a> describes how you responded to six fictional situations. A different set of choices can lead to another role or a tie. Use it as a writing prompt if you like. It does not establish a personality type."
+        "How to read a label",
+        "A story role reflects choices made in a fictional setting. A symbol match reflects the objects you picked. A landscape reflects the details you combined. These labels can change when you try another path.",
+        "The exercises have no clinical cutoffs or population rankings. A low score does not establish a memory problem, and a high score does not establish good sleep quality."
       ],
       [
-        "Health and well-being",
-        "Check My Dreams does not provide medical or mental health advice, diagnosis or treatment. If recurring nightmares or distress are affecting your sleep or daily life, consider speaking with a qualified healthcare professional. You can stop an exercise at any time."
+        "Different traditions, different readings",
+        "A historical account describes a particular source, period or community. Readers within the same tradition may interpret a passage differently. Our coverage does not offer religious rulings or establish that a dream carries a message about the future."
       ],
       [
-        "Cultural and spiritual readings",
-        "A symbol may have different associations across families, communities and traditions. Our articles introduce perspectives for readers to explore. They do not issue religious rulings or claim that a particular dream carries a divine message."
-      ],
-      [
-        "Examples and uncertainty",
-        "We use imagined scenes to illustrate different interpretations. A source about sleep may help explain a general pattern while leaving your particular dream unexplained. If no suggested reading fits, it is fine to leave the question open."
+        "Decisions beyond the exercise",
+        "A dream alone cannot establish another person’s intentions, confirm a health condition or predict an event. Base consequential decisions on information you can verify independently.",
+        "Using this site does not create a professional care relationship. If nightmares or other sleep concerns are disrupting daily life, a qualified healthcare professional can consider your circumstances. You can leave any exercise unfinished if you find it upsetting."
       ]
     ]
   ]
