@@ -429,3 +429,5 @@ header.mast{grid-template-columns:1fr auto;gap:16px}
 .mast #primary{justify-self:end;gap:clamp(8px,1.25vw,20px)}
 .mast #testLinks:not([hidden]){left:auto;right:-132px;transform:none}
 }
+
+@media(max-width:370px){.mast b{font-size:clamp(18px,6.1vw,22px);gap:5px}.mast b svg{width:26px}}

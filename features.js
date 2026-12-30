@@ -195,7 +195,7 @@ function renderQuiz(){
  html=`<div class="dcReading"><small>${scale?total+' / '+6*max:leads.length>1?'Your blend':'Your match'}</small><h2>${leads.map(x=>x[0]).join(' + ')}</h2><blockquote>${summary}</blockquote>${leads.map(([x,y,id])=>'<p>'+y+'</p><a class="more" href="#d'+id+'">Explore '+data[id][0]+' →</a>').join('')}<h3>${test===5?'Days per detail':'Your breakdown'}</h3>${review.map(([x,n,m])=>'<div class="vote">'+x+'<meter min="0" max="'+m+'" value="'+n+'"></meter>'+n+' / '+m+'</div>').join('')}<div class="dcBar"><button onclick="editQuiz()">← Edit answers</button><button class="cta" onclick="answer()">Try again</button></div></div>`
  }
  const [q,a]=info[3].split('|'), next=test===5?3:test===3?5:test===4?1:test+1
- document.title=tests[test]+' · Dream Garden'
+ document.title=tests[test]+' · Check My Dreams'
  $('testBody').innerHTML=`<section class="decoder"><div class="dcWork playG game${test}G" tabindex="-1">${html}</div>
  <div class="dcText"><section><h2>${['','One scene, three instincts','Three symbols in one scene','A beach you can feel','Mixing landscapes','What counts as a memory?'][test]}</h2><p>${info[4]}</p></section>
  <section><h2>Possible results</h2><p>${rules}</p>${cards.map(([x,y,id])=>`<details><summary>${x}</summary><p>${y}</p><a class="more" href="#d${id}">${data[id][0]} in dreams →</a></details>`).join('')}</section>
@@ -298,7 +298,7 @@ const directoryTests=[
  ['Dream recall','M3 5v6h6 M3 11a9 9 0 1 1 2 7 M12 7v5l4 2']
 ]
 function openIndex(){
-document.title='Dream dictionary · Dream Garden'
+document.title='Dream dictionary · Check My Dreams'
 main.innerHTML=`<div class="directory"><div class="crumb"><a href="#">Home</a> / Dream dictionary</div>
 <div class="index-top"><div><h1>Dream dictionary</h1><p>Browse 48 symbols or try a dream test.</p>
 <div class="dictTests" aria-label="Dream tests" role="group">${directoryTests.map(([label,path],i)=>`<a href="#test${i}" aria-label="${tests[i]}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="${path}"/></svg>${label}</a>`).join('')}</div></div>
@@ -333,7 +333,7 @@ function jumpLink(id,label){return `<button type="button" onclick="snakeJump('${
 function shade(i){$('shadeText').textContent=snakeColors[i][1];document.querySelectorAll('#shades button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 function snakePage(h){
  idx=0
- document.title='What does it mean to dream about snakes? · Dream Garden'
+ document.title='What does it mean to dream about snakes? · Check My Dreams'
  main.innerHTML=`<article class="detailG essayG">
  ${symbolHeadG(0)}
  <div class="essayBodyG">
@@ -493,7 +493,7 @@ function dreamNext(){if(!readyG(dreamStep))return flagG();drawDream(dreamStep+1)
 function drawDream(step,stay=false){
 const switchingG=!stay && !!document.querySelector('#studyG .dcWork')
 dreamStep=step
-document.title='Inside Your Dream · Dream Garden'
+document.title='Inside Your Dream · Check My Dreams'
 if(!stay)triedG=false
 let html=''
 
@@ -620,7 +620,7 @@ function guideLink(i){
  return `<a class="guideCard" href="#guide${i||''}"><div class="photoFrame">${guidePhoto(i)}</div><small>${category}</small><h3>${title}</h3><p>${summary}</p><div class="planned">${guideDates[i]}</div></a>`
 }
 function guideIndex(group=0,page=1){
- document.title='Dream guides · Dream Garden'
+ document.title='Dream guides · Check My Dreams'
  const ids=(group?groupIds[group-1]:guideOrder).map(guideId),pages=Math.ceil(ids.length/12)
  page=Math.min(page,pages)
  const chunk=ids.slice((page-1)*12,page*12)
@@ -633,27 +633,27 @@ function guideIndex(group=0,page=1){
 function symbolAZ(){return '<div class="azDream">'+data.map(([name],i)=>[name,i]).sort(([a],[b])=>a.localeCompare(b)).map(([name,i])=>`<a href="#d${i}">${name} →</a>`).join('')+'</div>'}
 function readGuide(i){
  const [title,category]=notes[i], [intro,quote,exercise,t,d,next]=guideInfo[i], body=articles[i]
- document.title=title+' · Dream Garden'
+ document.title=title+' · Check My Dreams'
  main.innerHTML=`<article class="guidePage"><div class="crumb"><a href="#">Home</a> / <a href="#guides">Dream guides</a> / ${category}</div>
  <h1>${title}</h1><p class="standfirst">${intro}</p><div class="planned">${guideDates[i]}</div>
  <figure>${guidePhoto(i,true)}<figcaption><a href="https://images.unsplash.com/photo-${photoSources[guideTitles.indexOf(title)]}" target="_blank" rel="noopener">Photo via Unsplash ↗</a></figcaption></figure>
  ${(i<3?[0,2,4]:[0,2]).map(k=>`<h2>${body[k]}</h2><p>${body[k+1]}</p>${k===0?'<blockquote><small>Example dream note</small>'+quote+'</blockquote>':''}`).join('')}
   ${i===guideId(2)?symbolAZ():""}<aside><small>Try it yourself</small><p>${exercise}</p><a class="more" href="#test${t}">${tests[t]} →</a></aside>
- ${i===0?'<h2>How we interpret dreams</h2><p>Dream Garden pairs your choices with prewritten reflections. The same image can bring up very different memories for different people. Use the prompts to explore your own associations. They cannot predict events or diagnose a condition.</p>':''}
+ ${i===0?'<h2>How we interpret dreams</h2><p>Check My Dreams pairs your choices with prewritten reflections. The same image can bring up very different memories for different people. Use the prompts to explore your own associations. They cannot predict events or diagnose a condition.</p>':''}
  <p><a class="more" href="#d${d}">Explore ${data[d][0]} in dreams →</a></p>
  <h2>Read next</h2><div class="nextGuide">${guideLink(next)}</div><a class="more" href="#guides">← All dream guides</a></article>`
 }
 
 const siteNotes={
- about:['About Us','About Dream Garden','Sometimes the only thing you remember is a door you couldn’t open, a voice in another room or the relief of reaching the shore. One detail is enough to begin.',[
- ['Start with the part that stayed with you','Dream Garden is an English-language collection of dream symbols, short exercises and interactive tests. We built it around a familiar morning problem. By the time you try to explain a dream, most of the story has already slipped away.','If you remember a single image, find it in the <a href="#dictionary">dream dictionary</a>. Each of the 48 entries offers several scenes to compare. If you remember how you felt but can’t place the image, try the feeling prompts on our <a href="#">home page</a>.'],
+ about:['About Us','About Check My Dreams','Sometimes the only thing you remember is a door you couldn’t open, a voice in another room or the relief of reaching the shore. One detail is enough to begin.',[
+ ['Start with the part that stayed with you','Check My Dreams is an English-language collection of dream symbols, short exercises and interactive tests. We built it around a familiar morning problem. By the time you try to explain a dream, most of the story has already slipped away.','If you remember a single image, find it in the <a href="#dictionary">dream dictionary</a>. Each of the 48 entries offers several scenes to compare. If you remember how you felt but can’t place the image, try the feeling prompts on our <a href="#">home page</a>.'],
  ['Why the details matter','Imagine two people dreaming of the same locked door. One is outside, trying to get home. The other is inside, relieved that the lock works. The first person might be thinking about belonging. The second might be thinking about privacy.','That difference is why our readings ask what happened, what you did and how you felt. Sometimes the simplest explanation fits best. You might have spent yesterday looking for your keys.'],
  ['What happens when you take a test','Our six tests explore different parts of the experience. You can put two symbols together, follow a short story, choose images, rate sensory details, build a dream landscape or look back over a week of memories.','In <a href="#test0">Inside Your Dream</a>, your choices select written passages about scenes and feelings. The other tests use recorded choices, counts or simple scores. You can change an answer and see what changes in the result. No live AI service reads your answers.'],
  ['How we put a guide together','Our <a href="#guides">guides</a> use short examples to make a question easier to try for yourself. A passage labeled “Example dream note” is an illustrative scene created for the article. It is not a submission from a reader.','We use AI tools to help draft and organize material and create illustrations. We distinguish personal interpretations from research findings and describe religious or historical readings in their own context. A reference about dream recall does not establish a universal meaning for a symbol.'],
- ['A place for your own reading','You are welcome to leave a detail unexplained. If you want to return to it, try the <a href="#guides/dream-journal">three-line journal exercise</a> in a notebook you control. Dream Garden does not maintain a personal dream archive.'],
+ ['A place for your own reading','You are welcome to leave a detail unexplained. If you want to return to it, try the <a href="#guides/dream-journal">three-line journal exercise</a> in a notebook you control. Check My Dreams does not maintain a personal dream archive.'],
  ['Corrections and questions','If a passage is unclear, a source is missing or a link no longer works, send the page title, link and the line you would like us to check. You can leave out personal details about your dream.']
  ]],
- privacy:['Privacy Policy','Privacy Policy','You can browse Dream Garden and use the six dream tests without creating a Dream Garden account. This notice explains what happens when you read a page, take a test or contact us.',[
+ privacy:['Privacy Policy','Privacy Policy','You can browse checkmydreams.com and use the six dream tests without creating an account. This notice explains what happens when you read a page, take a test or contact us.',[
  ['Your test answers','The tests work in your browser. When you choose a symbol, rate a sense or choose a weekly count, the page holds those choices in memory to calculate and display your result. The test code does not submit the answers to a results database, send them to an AI service or store them in local storage.','Starting over or reloading the test clears its active answers. We cannot retrieve a past score for you. The weekly recall test is a single exercise, so it will not automatically fill in tomorrow.'],
  ['What can remain on your device','Your browser may keep visited addresses, cached images and other history. A link to a particular symbol or scene can reveal what you were reading. Check the address before sharing a link, especially on a shared device. You can remove browsing history and cached data in your browser settings.'],
  ['Technical information','To deliver a page, the hosting service receives connection information such as your IP address, the requested resource, the time of the request and browser information. Technical logs may help deliver content, investigate errors and protect the site against misuse. The hosting provider’s settings determine how long its logs remain available.'],
@@ -664,31 +664,31 @@ const siteNotes={
  ['Children’s privacy','Our site is intended for a general audience. If you believe a child has sent personal information to us, please contact us with enough information to locate the message. Please do not forward additional sensitive details.'],
  ['Changes to this notice','We will revise this notice when the way we handle personal information changes. The date above identifies the latest revision.']
  ]],
- terms:['Terms of Use','Terms of Use','These terms describe how you may use Dream Garden, including the dream dictionary, tests, guides and illustrations. Please read them before using the site.',[
- ['Using Dream Garden','You may read the articles, take the tests, make personal notes and share links to our pages. You do not need a Dream Garden account. If you do not agree to these terms, please do not use the site.'],
+ terms:['Terms of Use','Terms of Use','These terms describe how you may use checkmydreams.com, including the dream dictionary, tests, guides and illustrations. Please read them before using the site.',[
+ ['Using Check My Dreams','You may read the articles, take the tests, make personal notes and share links to our pages. You do not need a Check My Dreams account. If you do not agree to these terms, please do not use the site.'],
  ['Your readings and results','Test results depend on the details you select. Choosing a different scene or feeling may change the text you see. We do not guarantee a particular result or the accuracy of an interpretation for your circumstances. Read the <a href="#disclaimer">Disclaimer</a> for more about the limits of our content.'],
  ['Sharing and reuse','You may link to a specific guide or symbol and describe your own experience in your own words. For example, you can share a link to the falling dreams page in a journal group.','Unless permitted by applicable law or a relevant license, please obtain permission before republishing articles, distributing our test questions or reproducing the collection on another service. Rights in third-party photographs and linked works remain with their respective owners. A link or credit alone does not grant permission to reuse an image.'],
- ['Respectful use','Do not disrupt the site, interfere with other readers’ access, attempt to obtain private information or present a copy of Dream Garden as our official service. When contacting us, only send material you have the right to share.'],
+ ['Respectful use','Do not disrupt the site, interfere with other readers’ access, attempt to obtain private information or present a copy of Check My Dreams as our official service. When contacting us, only send material you have the right to share.'],
  ['Privacy and correspondence','Our <a href="#privacy">Privacy Policy</a> explains how test choices, technical information and email requests are handled. Sending us a correction does not make your email a public reader story.'],
  ['External links and availability','We link to some external resources for further reading or photo credit. We do not control their content or continued availability. We may correct text, update tests or remove a page. Please keep your own copy of any personal notes you wish to retain.'],
  ['Responsibility and changes','Use your judgment when applying an interpretation to your life. Nothing in these terms limits rights or remedies that cannot be excluded under applicable law. If we revise these terms, we will post the updated text here with a new revision date.'],
- ['Permission and copyright requests','For a reuse request, include the page address, the material you wish to use and where it will appear. If you believe we have used your work incorrectly, identify the work, its original source and the relevant Dream Garden page.']
+ ['Permission and copyright requests','For a reuse request, include the page address, the material you wish to use and where it will appear. If you believe we have used your work incorrectly, identify the work, its original source and the relevant Check My Dreams page.']
  ]],
- disclaimer:['Disclaimer','Disclaimer','Dream Garden offers ideas for personal reflection and entertainment. A reading is an invitation to consider a question. You decide whether it fits your experience.',[
+ disclaimer:['Disclaimer','Disclaimer','Check My Dreams offers ideas for personal reflection and entertainment. A reading is an invitation to consider a question. You decide whether it fits your experience.',[
  ['A dream is not evidence','A dream about an ex does not establish how that person feels today. A dream about losing money cannot tell you what will happen to your finances. An image of pregnancy, illness or death cannot confirm a medical condition or predict an event.','If an interpretation raises a concern, look for information outside the dream before acting on it. A conversation, a reliable record or advice from a qualified professional may be more useful.'],
  ['What a test score means','Our scores summarize the choices you make in an exercise. For example, a silent dream can score lower on the vividness scale even if the view was unforgettable. A zero for spoken words may mean there was no dialogue to remember.','The scores are not clinical assessments, population rankings or measures of mental health, intelligence or sleep quality. A personality result describes choices within a short fictional story.'],
- ['Health and well-being','Dream Garden does not provide medical or mental health advice, diagnosis or treatment. If recurring nightmares or distress are affecting your sleep or daily life, consider speaking with a qualified healthcare professional. You can stop an exercise at any time.'],
+ ['Health and well-being','Check My Dreams does not provide medical or mental health advice, diagnosis or treatment. If recurring nightmares or distress are affecting your sleep or daily life, consider speaking with a qualified healthcare professional. You can stop an exercise at any time.'],
  ['Cultural and spiritual readings','A symbol may have different associations across families, communities and traditions. Our articles introduce perspectives for readers to explore. They do not issue religious rulings or claim that a particular dream carries a divine message.'],
  ['Examples and sources','Illustrative dream notes are written examples. Sources are included for context and further reading. A study about sleep or memory cannot tell us what a specific image means to you. You can read more about <a href="#guide">how we interpret dreams</a>.']
  ]]
 }
 function infoPage(h){
  const [label,title,lead,parts]=siteNotes[h]
- document.title=label+' · Dream Garden'
- const email='contact@dreamtraces.com'
+ document.title=label+' · Check My Dreams'
+ const email='contact@checkmydreams.com'
  main.innerHTML=`<article class="guidePage infoText"><div class="crumb"><a href="#">Home</a> / ${label}</div><h1>${title}</h1>${h==='about'?'':'<div class="revision">Last updated <time datetime="2026-12-21">December 21, 2026</time></div>'}<p class="standfirst">${lead}</p>
  ${parts.map(([heading,...paras])=>`<h2>${heading}</h2>${paras.map(p=>'<p>'+p+'</p>').join('')}`).join('')}
- <aside><small>${({privacy:'Privacy requests',about:'Contact Dream Garden',terms:'Questions about these terms',disclaimer:'Questions about our content'})[h]}</small><a href="mailto:${email}">${email}</a></aside>
+ <aside><small>${({privacy:'Privacy requests',about:'Contact Check My Dreams',terms:'Questions about these terms',disclaimer:'Questions about our content'})[h]}</small><a href="mailto:${email}">${email}</a></aside>
  <div class="alsoRead">${Object.keys(siteNotes).filter(k=>k!==h).map(k=>`<a href="#${k}">${siteNotes[k][0]} →</a>`).join('')}</div></article>`
 }
 function setupMenus(){

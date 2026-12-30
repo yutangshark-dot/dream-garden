@@ -75,7 +75,7 @@ function exploreG(n){
  document.querySelectorAll('.tabsG button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))
 }
 home=function(){
-document.title='Dream Garden · Explore your dreams'
+document.title='Check My Dreams – Dream Meanings, Symbols & Tests'
 main.innerHTML=`<div class="garden"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="inkG" x2="100%" y2="30%"><stop stop-color="#355f87"/><stop offset="100%" stop-color="#784884"/></linearGradient></defs></svg>
 <div class="railG"><strong>Quick explore</strong><div>${[6,12,18,9,10,45,25,13,0,2,4,5].map(i=>'<a href="#d'+i+'">'+painting(i)+labelG(i)+'</a>').join('')}</div><button aria-label="More symbols" onclick="this.previousElementSibling.scrollBy({left:260,behavior:'smooth'})">›</button></div>
 <div class="pond">
@@ -91,7 +91,7 @@ main.innerHTML=`<div class="garden"><svg width="0" height="0" style="position:ab
 <div id="scenesG" aria-live="polite"></div><a class="browseG" id="meaningG"></a></div>
 <div class="blockG"><h2>Dream symbols</h2><div class="tabsG">${['Popular',...Object.keys(shelves).slice(1)].map(n=>'<button onclick="exploreG(this.textContent)">'+n+'</button>').join('')}</div><div id="listG"></div><a class="browseG" href="#dictionary">Browse the dictionary →</a></div>
 <div class="blockG"><h2>Dream guides</h2><div class="guidesG">${[0,8,12].map(i=>'<a href="'+journalUrlG(i)+'">'+photoJG(i)+'<h3>'+journalG[i][0]+'</h3><p>'+journalG[i][3]+'</p><strong>Read guide →</strong></a>').join('')}</div><a class="browseG" href="#guides">All dream guides →</a></div>
-<div class="blockG lastG">${painting(18)}<h2>About Dream Garden</h2><p>Some mornings you remember an entire story. On others, all that’s left is a single image. Dream Garden gives you a way to start with either.</p><p>If you remember a detail, look it up in the dictionary and compare the scenes with your own. If the images have faded but a feeling remains, try a dream test or use a journal prompt to describe what stayed with you.</p><p>Our interpretations are starting points for reflection. Your own associations matter most. A dog you grew up with may mean something very different to you than a dog you’ve never seen before.</p><a href="#about">About Dream Garden →</a></div></div>`
+<div class="blockG lastG">${painting(18)}<h2>About Check My Dreams</h2><p>Some mornings you remember an entire story. On others, all that’s left is a single image. Check My Dreams gives you a way to start with either.</p><p>If you remember a detail, look it up in the dictionary and compare the scenes with your own. If the images have faded but a feeling remains, try a dream test or use a journal prompt to describe what stayed with you.</p><p>Our interpretations are starting points for reflection. Your own associations matter most. A dog you grew up with may mean something very different to you than a dog you’ve never seen before.</p><a href="#about">About Check My Dreams →</a></div></div>`
 readG(0)
 exploreG('Popular')
 }
@@ -104,7 +104,7 @@ const directoryGroups=[
  ['Places','Places, travel & objects','Find the setting, the way you traveled or an object you carried.',[5,7,10,11,42,43,44,45,46,47]]
 ]
 openIndex=function(){
- document.title='Dream dictionary · Dream Garden'
+ document.title='Dream dictionary · Check My Dreams'
  main.innerHTML=`<div class="atlasG">
  <div class="quizShelfG"><div class="quizCaptionG"><strong>Dream tests</strong><div><button type="button" aria-label="Previous tests" aria-controls="quizRowG" disabled>←</button><button type="button" aria-label="More tests" aria-controls="quizRowG">→</button></div></div>
  <div class="quizBarG" id="quizRowG" role="group" aria-label="Dream tests">${tests.map((name,i)=>`<a href="#test${i}" aria-label="${name}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${['Inside Your Dream','Dream roles','Hidden symbol','Dream senses','Dreamscape','Morning after'][i]}<small>${['3 steps','6 scenes','Pick 3','6 ratings','Build a story','7 days'][i]}</small><span class="launchG">Start test →</span></span></a>`).join('')}</div></div>
@@ -175,7 +175,7 @@ function cardJG(i){
  return `<a class="jCard" href="${journalUrlG(i)}"><div>${photoJG(i)}</div><div><h3>${title}</h3><p>${sub}</p><span>Read guide →</span></div></a>`
 }
 function shelfJG(n=-1){
- document.title=(topicsG[n]||'Dream guides')+' · Dream Garden'
+ document.title=(topicsG[n]||'Dream guides')+' · Check My Dreams'
  main.innerHTML=`<div class="journalG"><div class="jCrumb"><a href="#">Home</a> / Dream guides</div><h1>Dream guides</h1><p class="jDeck">Explore why we dream, what we remember and how different cultures read dreams.</p>
  ${topicsJG(n)}
  ${topicsG.map((name,k)=>n!==-1&&k!==n?'':`<section><h2>${name} <small>04</small></h2><div class="jCards">${[0,1,2,3].map(v=>cardJG(k*4+v)).join('')}</div></section>`).join('')}
@@ -188,7 +188,7 @@ function articleJG(i){
  const lines='<div class="jLines" aria-hidden="true"><i></i><i></i><i></i></div>'
  const link=k=>'<a href="'+journalUrlG(k)+'">'+journalG[k][0]+' →</a>'
  const questions=[['What is still being researched?','Where can I read the studies?'],['How do the main theories differ?','How is this approach used today?'],['How does this compare with other dream experiences?','What details are useful to record?'],['What if I only remember a fragment?','How can I track my progress?'],['Which texts describe this tradition?','How do interpretations vary?']][n]
- document.title=title+' · Dream Garden'
+ document.title=title+' · Check My Dreams'
  main.innerHTML=`<article class="journalG jRead"><div class="jCrumb"><a href="#">Home</a> / <a href="#guides">Dream guides</a> / <a href="${topicUrlG(n)}">${topicsG[n]}</a></div>
  <div class="jLayout"><div><h1>${title}</h1><p class="jDeck">${sub}</p>
  <div class="jMeta">Article preview <span>·</span> ${heads.length} sections</div>
