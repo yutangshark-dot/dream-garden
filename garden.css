@@ -423,3 +423,9 @@ header.mast{grid-template-columns:auto 1fr;gap:clamp(24px,4vw,70px)}
 .mast #testLinks a{padding:12px 10px}
 }
 @media(max-width:940px){.mast #testLinks a{padding:8px}.mast #testLinks i{width:34px}}
+
+@media(min-width:941px){
+header.mast{grid-template-columns:1fr auto;gap:16px}
+.mast #primary{justify-self:end;gap:clamp(8px,1.25vw,20px)}
+.mast #testLinks:not([hidden]){left:auto;right:-132px;transform:none}
+}
