@@ -406,3 +406,20 @@ body .mast{padding-block:12px}.railG{padding:3px 0;width:96%;margin-right:0}.rai
 .jCard img{aspect-ratio:1}.journalG .jCard h3{font-size:20px;margin:0}.jCard p{font-size:14px;margin:6px 0}.jCard span{font-size:13px}
 .jRead figure img{aspect-ratio:2}.jBody section{margin-top:26px}.jSide h2{border:none}
 }
+
+.mast #primary a:not(.cta):is(:hover,[aria-current]),.mast #testToggle:is(:hover,.here,[aria-expanded=true]){color:#19593f;text-decoration:none}
+.mast #testLinks{background:#fffefb;border-color:#dbe5da}
+.mast #testLinks a{display:flex;gap:12px;align-items:center;line-height:1.3;font-weight:600}
+.mast #testLinks i{flex:none;width:42px;aspect-ratio:1;border-radius:9px;background:url(dream-prints.webp) 0 0/200% 300%}
+.mast #testLinks small{display:block;margin-top:4px;color:#607669;font:400 12px system-ui}
+.mast #testLinks a:is(:hover,:focus-visible,[aria-current]){background:#edf4ed}
+@media(min-width:941px){
+header.mast{grid-template-columns:auto 1fr;gap:clamp(24px,4vw,70px)}
+.mast #primary{gap:4px}
+.mast #primary>.cta{position:static;margin-left:auto;white-space:nowrap}
+.mast #primary>a:not(.cta),.mast #testToggle{padding:0 clamp(10px,1.25vw,20px);min-height:44px;display:flex;align-items:center;border-radius:10px;white-space:nowrap}
+.mast #primary>a:not(.cta):is(:hover,[aria-current]),.mast #testToggle:is(:hover,.here,[aria-expanded=true]){background:#edf4ed}
+.mast #testLinks:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px;width:546px;padding:10px;box-shadow:0 16px 38px #213f3020}
+.mast #testLinks a{padding:12px 10px}
+}
+@media(max-width:940px){.mast #testLinks a{padding:8px}.mast #testLinks i{width:34px}}

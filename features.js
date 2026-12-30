@@ -694,9 +694,11 @@ function infoPage(h){
 function setupMenus(){
  const head=document.querySelector('.mast'),menu=$('menuToggle'),toggle=$('testToggle'),links=$('testLinks')
  const items=tests.map((t,i)=>`<a href="#test${i}">${t}</a>`).join('')
- links.innerHTML=items
+ links.innerHTML=tests.map((t,i)=>`<a href="#test${i}"><i aria-hidden="true" style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i><span>${t}<small>${hintsG[i]}</small></span></a>`).join('')
  $('endTests').insertAdjacentHTML('beforeend',items)
- function showTests(open){toggle.setAttribute('aria-expanded',open);links.hidden=!open}
+ const drop=toggle.parentElement
+ let closeTimer,hoverOpen=false
+ function showTests(open,hover=false){clearTimeout(closeTimer);hoverOpen=open&&hover;toggle.setAttribute('aria-expanded',open);links.hidden=!open}
  function showMenu(open){
  menu.setAttribute('aria-expanded',open)
  menu.firstChild.textContent=open?'Close ':'Menu '
@@ -712,7 +714,19 @@ function setupMenus(){
  toggle.classList.toggle('here',h.startsWith('test'))
  }
  menu.onclick=()=>showMenu(menu.getAttribute('aria-expanded')!=='true')
- toggle.onclick=()=>showTests(links.hidden)
+ toggle.onclick=()=>showTests(links.hidden||hoverOpen)
+ drop.addEventListener('pointerenter',e=>{
+ if(e.pointerType!=='mouse'||!matchMedia('(min-width:941px)').matches)return
+ clearTimeout(closeTimer)
+ if(links.hidden)showTests(true,true)
+ })
+ drop.addEventListener('pointerleave',e=>{
+ if(e.pointerType==='mouse'&&matchMedia('(min-width:941px)').matches)
+ closeTimer=setTimeout(()=>{if(!links.contains(document.activeElement))showTests(false)},180)
+ })
+ toggle.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();showTests(true);links.querySelector('a').focus()}
+ })
  document.addEventListener('click',e=>{if(!head.contains(e.target)||e.target.closest('a'))showMenu(false)})
  document.addEventListener('focusin',e=>{if(!head.contains(e.target))showMenu(false);else if(!e.target.closest('.drop'))showTests(false)})
  document.addEventListener('keydown',e=>{
